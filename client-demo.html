@@ -8,7 +8,7 @@
 <script>if(!location.hash||location.hash==="#"||location.hash==="#/")history.replaceState(null,"","#/account");</script>
 <script>/* защита от встраивания сайта в чужую страницу (кликджекинг) */if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location.href}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Демо кабинета · Моментальный загар в Санкт-Петербурге — Smart Zagar</title>
+<title>Личный кабинет · Моментальный загар в Санкт-Петербурге — Smart Zagar</title>
 <meta name="description" content="Студия загара Smart Zagar на Петроградской стороне: лосьоны Basic, Organic, Premium, коллагеновый солярий, детский загар, выезд мастера. Онлайн-запись.">
 <meta name="theme-color" content="#FAF5EF">
 <meta name="format-detection" content="telephone=yes">
@@ -1093,7 +1093,8 @@ header a.icon.ac-on::after{content:"";position:absolute;right:6px;top:6px;width:
 .ac-ava{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:2rem;color:var(--m);background:linear-gradient(135deg,#c79a63,#8a6a28);box-shadow:0 18px 30px -18px rgba(74,47,27,.8)}
 .ac-tier-dot{position:absolute;right:2px;bottom:2px;width:18px;height:18px;border-radius:50%;border:3px solid var(--m)}
 .ac-tier-dot.t0{background:#b98a5c}.ac-tier-dot.t1{background:#b9bcc2}.ac-tier-dot.t2{background:#d6b17c}
-.ac-h1{font-size:clamp(2.2rem,4.6vw,4rem);margin-top:.3rem}
+.ac-h1{font-size:clamp(2.2rem,4.6vw,4rem);margin-top:.3rem;overflow-wrap:break-word;hyphens:auto}.ac-hello>div{min-width:0}
+@media(max-width:380px){.ac-h1{font-size:2rem}}
 .ac-new{margin-left:auto}
 .ac-gold{color:#fff;background:linear-gradient(135deg,#B8954C 0%,#8A6A28 55%,#76591F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -18px rgba(118,89,31,.9)}.ac-gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
 #accRoot h1:focus,#accRoot h2:focus{outline:none}
@@ -1596,7 +1597,8 @@ button.ln-opt:hover{border-color:var(--b);transform:translateX(3px)}
 .bye{opacity:0!important;transform:translateX(-14px) scale(.98)!important;transition:opacity .3s var(--e-out),transform .3s var(--e-out)!important}
 .ac-cartbar{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;width:100%;text-align:left;padding:1rem 1.25rem;margin-bottom:1rem;border-radius:1.25rem;background:#fff;box-shadow:0 0 0 1.5px rgba(168,121,72,.35),0 20px 40px -30px rgba(74,47,27,.5);transition:transform .45s var(--e-out)}
 .ac-cartbar:hover{transform:translateY(-2px)}.ac-cartbar b{display:block;font-size:.95rem}.ac-cartbar small{display:block;font-size:.78rem}
-.ac-cart{display:grid;grid-template-columns:1fr 340px;gap:1.25rem;align-items:start}
+.ac-cart{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.25rem;align-items:start}.ac-citems,.ac-ci,.ac-cinfo{min-width:0}
+@media(max-width:1180px){.ac-cart{grid-template-columns:minmax(0,1fr)}.ac-sumc{position:static}}
 .ac-citems{display:grid;gap:.7rem}
 .ac-ci{display:grid;grid-template-columns:84px 1fr auto auto;gap:1.1rem;align-items:center;padding:1rem;border-radius:1.25rem;background:#fff;box-shadow:0 1px 0 rgba(25,24,23,.04),0 20px 50px -34px rgba(25,24,23,.3);animation:acUp .6s var(--e-out) both;animation-delay:calc(var(--i) * 60ms)}
 .ac-cthumb,.ac-pimg{display:grid;place-items:center;overflow:hidden;background:var(--beige);color:var(--b)}
@@ -1717,7 +1719,52 @@ body.has-banner .mob{top:var(--sbh,40px)}
 img.img-x{opacity:0!important}
 .img-x-wrap{background:radial-gradient(circle at 70% 25%,rgba(214,177,124,.45),transparent 60%),linear-gradient(160deg,#efe1cf,#d9bf98)!important}
 
-.demo-hint{font-size:.85rem;line-height:1.5;padding:.8rem 1rem;border-radius:.9rem;background:rgba(214,177,124,.2);color:#5c4520}
+/* ---- способы получения и Яндекс Доставка ---- */
+.ac-ships{display:grid;gap:.5rem;margin-top:.5rem}
+.ac-ship{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75rem;width:100%;padding:.8rem .9rem;border-radius:1rem;border:1.5px solid rgba(25,24,23,.1);background:rgba(255,255,255,.7);text-align:left;cursor:pointer;transition:border-color .3s,background .3s,box-shadow .3s,transform .2s}
+.ac-ship:hover{border-color:rgba(168,121,72,.45)}.ac-ship:active{transform:scale(.99)}
+.ac-ship.on{border-color:var(--b);background:#fff;box-shadow:0 10px 26px -18px rgba(168,121,72,.6)}
+.ac-ship-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--m2,#F0E5D9);color:var(--b-text,var(--b));transition:background .3s,color .3s}
+.ac-ship.on .ac-ship-ic{background:var(--b);color:#fff}
+.ac-ship-t{min-width:0}.ac-ship-t b{display:block;font-size:.9rem;font-weight:600}.ac-ship-t small{display:block;font-size:.75rem;opacity:.65;margin-top:.1rem}
+.ac-ship-p{font-size:.85rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ac-dots{display:inline-flex;gap:3px;vertical-align:middle}.ac-dots b{width:5px;height:5px;border-radius:50%;background:var(--b);animation:acDot 1s infinite ease-in-out}.ac-dots b:nth-child(2){animation-delay:.15s}.ac-dots b:nth-child(3){animation-delay:.3s}
+@keyframes acDot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:none}}
+.ac-dlv{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.8rem;padding:.75rem .9rem;border-radius:1rem;background:rgba(240,229,217,.55)}
+.ac-dlv.on{background:rgba(214,177,124,.18)}.ac-dlv>div{flex:1;min-width:160px}.ac-dlv b{display:block;font-size:.85rem}.ac-dlv small{display:block;font-size:.78rem;opacity:.75}
+.ac-dlv-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--b-text,var(--b))}
+.ac-sumc{min-width:0}.ac-sumc .ac-sel,.ac-sumc select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+@media(max-width:420px){.ac-ship{grid-template-columns:auto minmax(0,1fr);gap:.15rem .7rem;padding:.75rem .8rem}.ac-ship-ic{width:34px;height:34px;grid-row:span 2}.ac-ship-p{grid-column:2;justify-self:start;font-size:.82rem;color:var(--b-text,var(--b))}.ac-ship-t small{line-height:1.35}}
+
+/* ---- правовые документы ---- */
+.lg-page{padding-bottom:clamp(4rem,8vw,7rem)}.lg-h{margin-top:.6rem;max-width:18ch}.lg-sub{max-width:44rem;margin-top:.8rem;opacity:.8}
+.lg-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;padding:1rem 0;border-top:1px solid rgba(25,24,23,.1);border-bottom:1px solid rgba(25,24,23,.1);font-size:.85rem;opacity:.85}
+.lg-grid{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);margin-top:2.5rem;align-items:start}
+.lg-toc{position:sticky;top:6.5rem;max-height:calc(100vh - 8rem);overflow:auto;font-size:.85rem}.lg-toc ol{list-style:none;margin-top:.8rem;display:grid;gap:.15rem}
+.lg-toc button{all:unset;cursor:pointer;display:block;padding:.4rem .6rem;border-radius:.6rem;line-height:1.35;opacity:.78;transition:background .25s,opacity .25s}.lg-toc button:hover,.lg-toc button:focus-visible{background:rgba(240,229,217,.8);opacity:1;outline:none}
+.lg-other{display:grid;gap:.5rem;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid rgba(25,24,23,.1)}.lg-other a{color:var(--b-text,var(--b));text-decoration:none;font-weight:600}
+.lg-doc{max-width:46rem;font-size:1rem;line-height:1.75;overflow-wrap:break-word}.lg-doc p{margin:.7rem 0}.lg-doc ul{margin:.6rem 0 .9rem 1.2rem;display:grid;gap:.35rem}.lg-doc li::marker{color:var(--b)}
+.lg-doc h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;margin:2.4rem 0 .8rem;scroll-margin-top:6.5rem;outline:none}
+.lg-doc h2:first-child{margin-top:0}.lg-doc strong{font-weight:600}
+.lg-doc table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem;display:block;overflow-x:auto}.lg-doc th,.lg-doc td{border:1px solid rgba(25,24,23,.12);padding:.6rem .7rem;vertical-align:top;text-align:left}.lg-doc th{background:rgba(240,229,217,.6);font-weight:600}
+.lg-blank{border-bottom:1px dashed rgba(25,24,23,.35)}
+.foot-docs{margin-top:1.2rem;display:grid;gap:.5rem}.foot-docs nav{gap:.4rem 1.2rem;flex-wrap:wrap}.foot-docs nav a{text-decoration:underline;text-underline-offset:3px;opacity:.85}.foot-docs .foot-legal,.foot-docs .foot-copy{opacity:.7;line-height:1.6}
+.consent a,.ac-consent a,.offer-ok a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.lg-grid{grid-template-columns:minmax(0,1fr)}.lg-doc li{overflow-wrap:anywhere;min-width:0}.lg-doc ul,.lg-doc ol{padding-left:1.1rem}.lg-toc,.lg-doc{min-width:0}.lg-doc{hyphens:auto}.lg-toc{position:static;max-height:none;padding:1rem 1.1rem;border-radius:1rem;background:rgba(240,229,217,.45)}}
+@media print{header,footer,#mob,.mbar,.lg-toc,.lg-meta button,.crumbs,#readbar,.big{display:none!important}.lg-grid{display:block}.lg-doc{max-width:none;font-size:11pt}.lg-page{padding:0}}
+
+/* ---- оферта и согласия ---- */
+.offer-box{display:grid;gap:.55rem;padding:.9rem 1rem;border-radius:1rem;background:rgba(240,229,217,.55)}
+.offer-ok{align-items:flex-start;gap:.55rem;line-height:1.45;cursor:pointer}.offer-ok input{margin-top:.15rem;flex:none;width:18px;height:18px;accent-color:var(--b)}
+.consent{align-items:flex-start;gap:.5rem;line-height:1.45}.consent input{margin-top:.12rem;flex:none}
+.reg-need{padding:clamp(1.4rem,3vw,2.2rem)}.reg-need a{text-decoration:underline;text-underline-offset:3px}
+
+.ac-pvz-f{display:flex;gap:.5rem}.ac-pvz-f .field{flex:1;min-width:0}
+.ac-pvz-list{display:grid;gap:.4rem;max-height:300px;overflow:auto;margin-top:.5rem;padding-right:.2rem;overscroll-behavior:contain}
+.ac-pvz-i{text-align:left;padding:.7rem .8rem;border-radius:.9rem;border:1px solid rgba(25,24,23,.1);background:rgba(255,255,255,.75);cursor:pointer;transition:border-color .25s,background .25s}.ac-pvz-i:hover,.ac-pvz-i:focus-visible{border-color:var(--b);background:#fff;outline:none}
+.ac-pvz-i b{display:block;font-size:.85rem;font-weight:600}.ac-pvz-i small{display:block;font-size:.74rem;opacity:.7;margin-top:.15rem}
+.ac-pvz-sel{display:flex;align-items:center;gap:.7rem;padding:.75rem .85rem;border-radius:1rem;background:#fff;border:1.5px solid var(--b)}.ac-pvz-sel>div{flex:1;min-width:0}.ac-pvz-sel b{display:block;font-size:.86rem}.ac-pvz-sel small{display:block;font-size:.75rem;opacity:.7}
+
 .demo-rib{position:fixed;left:50%;transform:translateX(-50%);bottom:max(.75rem,env(safe-area-inset-bottom));z-index:200;display:flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border-radius:99px;background:rgba(25,24,23,.9);color:#FAF5EF;font:500 .72rem/1 Manrope,system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}.demo-rib i{width:8px;height:8px;border-radius:50%;background:#d6b17c}
 @media(max-width:900px){.demo-rib{bottom:calc(4.6rem + env(safe-area-inset-bottom))}}
 </style>
@@ -1754,8 +1801,8 @@ img.img-x{opacity:0!important}
    ===================================================================== */
 /* Адаптер отправки заявок. Пусто — заявка уходит письмом (mailto). Укажите URL серверного обработчика (см. FINAL_AUDIT.md §5), и данные пойдут POST-запросом в CRM. */
 const CONFIG={leadEndpoint:"",worksEndpoint:"",api:"/api/"} /* api — адрес серверной части кабинета (папка api на хостинге). Пусто — кабинет в демо-режиме */;
-const SITE={phone:"+7 965 755-77-22",tel:"tel:+79657557722",email:"smartzagar@gmail.com",street:"Гатчинская улица, 28",detail:"вход №4, офис 5, 2 этаж, налево",hours:"Ежедневно, 10:30–20:30",vk:"https://vk.com/smartzagar",dikidi:"https://dikidi.net/289561",dk:"https://dikidi.net/ru/profile/smart_zagar_289561/service/",legal:"ИП Баранова К. В. · ОГРНИП 319784700269691 · ИНН 410601026787"};
-const NAV=[["#/services","Услуги"],["#/shop","Магазин"],["#/results","Работы"],["#/gallery","Галерея"],["#/training","Обучение"],["#/journal","Журнал"],["#/about","О студии"],["#/contacts","Контакты"]];
+const SITE={phone:"+7 965 755-77-22",tel:"tel:+79657557722",email:"smartzagar@gmail.com",street:"Гатчинская улица, 28",detail:"вход №4, офис 5, 2 этаж, налево",hours:"Ежедневно, 10:30–20:30",vk:"https://vk.com/smartzagar",dikidi:"https://dikidi.net/289561",dk:"https://dikidi.net/ru/profile/smart_zagar_289561/service/",legal:"ИП Баранова К. В. · ОГРНИП 319784700269691 · ИНН 410601026787",legalName:"ИП Баранова Ксения Владиславовна",postal:"197350, Россия, г. Санкт-Петербург, пр-кт Шуваловский, д. 37, корп. 1, кв. 1069"};
+const NAV=[["#/services","Услуги"],["#/shop","Магазин"],["#/results","Работы"],["#/gallery","Галерея"],["#/training","Стать мастером"],["#/journal","Журнал"],["#/about","О студии"],["#/contacts","Контакты"]];
 
 /* Библиотека изображений: ТОЛЬКО подтверждённые материалы Smart Zagar (водяной знак студии или брендинг на продукте).
    Оригиналы — CDN Tilda сайта smartzagar.com. В Next.js-проекте файлы переносятся в /public/images и оптимизируются next/image (AVIF/WebP). */
@@ -2090,7 +2137,7 @@ P["/"]=()=>`
  ${MARK("от 4 300 ₽","Выезд по Санкт-Петербургу и Ленинградской области — мастер привозит установку и всё необходимое","ar43 r2")}
  <div><p class="eyebrow">Выезд мастера</p><h2 class="h2 mt5">Дома, в офисе или в отеле — от 4 300 ₽</h2><p class="lead mt2">Мастер приезжает со всем оборудованием по Санкт-Петербургу и Ленинградской области. С вашей стороны — помещение от 2×2 метров, розетка, свет и подготовка кожи за несколько часов до процедуры.</p><div class="mt3">${BTN("#/services?home-form","Заказать выезд","btn-o")}</div></div>
 </section>
-<section class="wrap sec split-l cols-1-15 train-teaser"><div><p class="eyebrow">Обучение · скоро</p><h2 class="h2 mt5">Обучение моментальному загару</h2></div>
+<section class="wrap sec split-l cols-1-15 train-teaser"><div><p class="eyebrow">Стать мастером · скоро</p><h2 class="h2 mt5">Обучение моментальному загару</h2></div>
  <div class="rv"><p class="lead">Хотите стать мастером и работать на себя? Научим подбирать лосьон под кожу, работать с установкой и клиентами — с практикой на моделях в студии.</p><div class="row mt3"><a href="#/training" class="btn btn-d sun">Узнать о запуске <span class="ar">→</span></a></div></div>
 </section>
 
@@ -2298,6 +2345,9 @@ const META={
  "/results":["Работы студии — Smart Zagar","Фотографии результатов моментального загара из галереи студии Smart Zagar."],
  "/journal":["Журнал — подготовка и уход за загаром · Smart Zagar","Как подготовиться к моментальному загару, как ухаживать за кожей после процедуры и какой лосьон выбрать."],
  "/contacts":["Контакты Smart Zagar — Санкт-Петербург","Адрес, телефон и часы работы студии загара Smart Zagar. Ежедневно с 10:30 до 20:30."],
+ "/oferta":["Публичная оферта — Smart Zagar","Публичная оферта ИП Баранова К.В. о возмездном оказании бьюти-услуг, информационно-образовательных услуг и продаже бьюти-товаров."],
+ "/privacy":["Политика конфиденциальности — Smart Zagar","Политика конфиденциальности персональных данных посетителей сайта smartzagar.com."],
+ "/consent":["Согласие на обработку персональных данных — Smart Zagar","Согласие пользователя сайта smartzagar.com на обработку персональных данных."],
  "/about":["О студии Smart Zagar","Студия загара на Петроградской стороне: формула, мастера, подход к работе."],
  "/booking":["Онлайн-запись — Smart Zagar","Запишитесь на моментальный загар, коллагеновый солярий или детский загар онлайн."],
  "/cart":["Корзина — Smart Zagar","Корзина магазина Smart Zagar."],"/checkout":["Оформление заказа — Smart Zagar","Оформление заказа в магазине Smart Zagar."],
@@ -2381,6 +2431,7 @@ document.addEventListener("pointerleave",()=>{if(magEl){magEl.style.translate=""
    ===================================================================== */
 const SITE_FEAT={booking:true,home:true,shop:true,cabinet:true,learn:false,maintenance:false,pay:false};
 let SITE_LEARN={date:"2027-01-01",text:""};
+let SITE_DLV={express:false,day:false,pvz:false,own:true,free_from:4000};
 let SITE_SET=null;
 const hexRgb=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];};
 const shade=(h,k)=>"#"+hexRgb(h).map(c=>Math.max(0,Math.min(255,Math.round(c*k)))).map(c=>c.toString(16).padStart(2,"0")).join("");
@@ -2389,7 +2440,7 @@ const rubTxt=n=>new Intl.NumberFormat("ru-RU").format(n)+" ₽";
 /* до построения меню: контакты, разделы, цены каталога, цвета, объявление, свой CSS */
 function applySiteEarly(st){if(!st||typeof st!=="object")return;SITE_SET=st;
  const f=st.features||{};["booking","home","shop","cabinet","learn","maintenance"].forEach(k=>{if(typeof f[k]==="boolean")SITE_FEAT[k]=f[k];});if(SITE_FEAT.maintenance)SITE_FEAT.booking=false;
- SITE_FEAT.pay=!!(st.pay&&st.pay.online);if(st.learn&&/^20\d\d-\d\d-\d\d$/.test(st.learn.date||""))SITE_LEARN={date:st.learn.date,text:String(st.learn.text||"").slice(0,300)};
+ SITE_FEAT.pay=!!(st.pay&&st.pay.online);SITE_FEAT.payName=st.pay&&st.pay.provider==="prodamus"?"Продамус":"ЮKassa";SITE_FEAT.prepay=!!(st.pay&&st.pay.prepay);SITE_FEAT.prepayMin=+(st.pay&&st.pay.prepay_min)||30;if(st.delivery&&typeof st.delivery==="object")SITE_DLV={express:st.delivery.express===true,day:st.delivery.day===true,pvz:st.delivery.pvz===true,own:st.delivery.own!==false,free_from:+st.delivery.free_from||0};if(st.learn&&/^20\d\d-\d\d-\d\d$/.test(st.learn.date||""))SITE_LEARN={date:st.learn.date,text:String(st.learn.text||"").slice(0,300)};
  const c=st.contacts||{};if(c.phone){SITE.phone=String(c.phone).slice(0,24);const d=SITE.phone.replace(/\D/g,"");SITE.tel="tel:+"+(d.length===11&&d[0]==="8"?"7"+d.slice(1):d);}
  if(c.email)SITE.email=String(c.email).slice(0,100);if(c.street)SITE.street=String(c.street).slice(0,80);if(c.detail)SITE.detail=String(c.detail).slice(0,120);if(c.hours)SITE.hours=String(c.hours).slice(0,60);if(/^https:\/\/(vk\.com|vk\.ru)\//.test(c.vk||""))SITE.vk=c.vk;
  if(!SITE_FEAT.shop){const i=NAV.findIndex(n=>n[0]==="#/shop");if(i>=0)NAV.splice(i,1);}
@@ -2497,7 +2548,7 @@ function deliver(btn,errEl,{type,data,subject,body},onOk){if(btn.classList.conta
  submitLead({type,data,idempotencyKey:idem}).then(res=>{btn.classList.remove("loading");if(res.mode==="mail")location.href=mailto(subject,body);onOk(res.mode);})
  .catch(er=>{btn.classList.remove("loading");if(errEl&&er&&er.j&&er.message){errEl.textContent=er.message;return;}if(errEl)errEl.innerHTML=`Не удалось отправить заявку (возможно, слишком много заявок подряд). Позвоните <a href="${SITE.tel}">${SITE.phone}</a> или <a href="${mailto(subject,body)}">отправьте её письмом</a>.`;});}
 const sentView=(title,text,body,mail=true)=>`<div class="sent ok-anim" role="status" tabindex="-1"><span class="sent-ic">${CHECK}</span><p class="serif sent-t">${title}</p><p class="sent-p">${text}</p>${mail?`<details class="sent-d"><summary>Почта не открылась?</summary><p class="sm">Скопируйте текст и отправьте на <a href="mailto:${SITE.email}">${SITE.email}</a> или позвоните <a href="${SITE.tel}">${SITE.phone}</a>.</p><textarea readonly rows="6" aria-label="Текст заявки">${body}</textarea><button type="button" class="btn btn-o btn-sm" data-copy>Скопировать текст</button></details>`:""}</div>`;
-function leadForm(label,options){return `<form data-lead novalidate class="lead-form"><div class="grid g2 gap-15"><label><span class="flabel">Имя</span><input class="field" name="name" required minlength="2" autocomplete="name" enterkeyhint="next"></label><label><span class="flabel">Телефон</span><input class="field" name="phone" type="tel" inputmode="tel" required placeholder="+7" autocomplete="tel" enterkeyhint="next"></label></div>${options?`<label><span class="flabel">Тема</span><select class="field" name="topic">${options.map(o=>`<option>${o}</option>`).join("")}</select></label>`:""}<label><span class="flabel">Комментарий</span><textarea class="field" name="msg" rows="3"></textarea></label>${HONEYPOT}<label class="row xs consent"><input type="checkbox" name="ok" required> <span>Согласен(на) на обработку персональных данных</span></label><p class="err" role="alert"></p><div><button class="btn btn-auto sun">${label} <span class="ar">→</span></button></div></form>`;}
+function leadForm(label,options){return `<form data-lead novalidate class="lead-form"><div class="grid g2 gap-15"><label><span class="flabel">Имя</span><input class="field" name="name" required minlength="2" autocomplete="name" enterkeyhint="next"></label><label><span class="flabel">Телефон</span><input class="field" name="phone" type="tel" inputmode="tel" required placeholder="+7" autocomplete="tel" enterkeyhint="next"></label></div>${options?`<label><span class="flabel">Тема</span><select class="field" name="topic">${options.map(o=>`<option>${o}</option>`).join("")}</select></label>`:""}<label><span class="flabel">Комментарий</span><textarea class="field" name="msg" rows="3"></textarea></label>${HONEYPOT}<label class="row xs consent"><input type="checkbox" name="ok" required> <span>${CONSENT_LABEL}</span></label><p class="err" role="alert"></p><div><button class="btn btn-auto sun">${label} <span class="ar">→</span></button></div></form>`;}
 /* РФ: 10 цифр или 11 с 7/8 в начале; другие страны — через «+», 8–15 цифр */
 const validPhone=v=>{const t=v.trim(),d=t.replace(/\D/g,"");if(/^\+(?!7)/.test(t))return d.length>=8&&d.length<=15;return d.length===10||(d.length===11&&/^[78]/.test(d));};
 function checkForm(f){const err=f.querySelector(".err");const n=f.name?.value?.trim()||"",ph=f.phone?.value||"";let m="";if(n.length<2)m="Укажите имя";else if(!validPhone(ph))m="Проверьте номер телефона: например, +7 900 123-45-67";else if(f.ok&&!f.ok.checked)m="Нужно согласие на обработку данных";err.textContent=m;if(m){(n.length<2?f.name:!validPhone(ph)?f.phone:f.ok).focus();}return!m;}
@@ -2516,7 +2567,7 @@ function renderWiz(){const b=state.bk,el=$("#wiz");if(!el)return;const svc=SERVI
   <a class="way" href="${SITE.tel}"><span class="eyebrow">Быстрее всего</span><b class="serif">Позвонить</b><span>${SITE.phone}, ежедневно с 10:30 до 20:30.</span><span class="way-go">Позвонить →</span></a></div>`;nav=`<button class="link" data-bback>← Назад</button><span></span>`;}
  if(b.step===2){const days=bookDays();if(b.day&&!days.some(d=>d.iso===b.day))b.day="";if(b.day&&b.win&&winPast(b.day,b.win))b.win="";body=`<h2 class="serif wiz-h">Заявка на ${svc.name}</h2><p class="flabel mt3" id="lbl-day">Удобный день</p><div class="days mt1" role="radiogroup" aria-labelledby="lbl-day">${days.map(({iso,dt})=>`<button type="button" role="radio" aria-checked="${b.day===iso}" class="day ${b.day===iso?"on":""}" data-bday="${iso}"><span class="d-w">${fmtDay(dt,{weekday:"short"})}</span><span class="serif d-n">${dt.getUTCDate()}</span><span class="d-m">${fmtDay(dt,{month:"short"})}</span></button>`).join("")}</div>
   <p class="flabel mt2" id="lbl-win">Удобное время</p><div class="wins mt1" role="radiogroup" aria-labelledby="lbl-win">${WINDOWS.map(w=>`<button type="button" role="radio" aria-checked="${b.win===w[0]}" class="win ${b.win===w[0]?"on":""}" data-bwin="${w[0]}" ${b.day&&winPast(b.day,w[0])?"disabled aria-disabled=\"true\" style=\"opacity:.35\"":""}><b>${w[1]}</b><span>${w[0]}</span></button>`).join("")}</div>
-  <form id="bform" novalidate class="mt3"><div class="grid g2 gap-15"><label><span class="flabel">Имя</span><input class="field" name="name" value="${esc(b.name)}" autocomplete="name" required enterkeyhint="next"></label><label><span class="flabel">Телефон</span><input class="field" name="phone" value="${esc(b.phone)}" type="tel" inputmode="tel" placeholder="+7" autocomplete="tel" required enterkeyhint="done"></label></div><label class="block mt2"><span class="flabel">Комментарий</span><textarea class="field" name="msg" rows="2">${esc(b.msg)}</textarea></label><label class="row xs consent mt2"><input type="checkbox" name="ok" ${b.ok?"checked":""}> <span>Согласен(на) на обработку персональных данных</span></label><p class="err" role="alert"></p></form>`;
+  <form id="bform" novalidate class="mt3"><div class="grid g2 gap-15"><label><span class="flabel">Имя</span><input class="field" name="name" value="${esc(b.name)}" autocomplete="name" required enterkeyhint="next"></label><label><span class="flabel">Телефон</span><input class="field" name="phone" value="${esc(b.phone)}" type="tel" inputmode="tel" placeholder="+7" autocomplete="tel" required enterkeyhint="done"></label></div><label class="block mt2"><span class="flabel">Комментарий</span><textarea class="field" name="msg" rows="2">${esc(b.msg)}</textarea></label><label class="row xs consent mt2"><input type="checkbox" name="ok" ${b.ok?"checked":""}> <span>${CONSENT_LABEL}</span></label><p class="err" role="alert"></p></form>`;
   nav=`<button class="link" data-bback>← Назад</button><button class="btn btn-d sun" data-bsend>Отправить заявку <span class="ar">→</span></button>`;}
  el.innerHTML=`<ol class="steps" aria-label="Шаги записи">${S.map((s,i)=>`<li class="${i<=b.step?"on":""}" ${i===b.step?'aria-current="step"':""}><div class="bar"><i></i></div><span class="xs stl ${i===b.step?"":"muted"}">${i+1}. ${s}</span></li>`).join("")}</ol><div class="stepanim">${body}</div><div class="row between hair wiz-nav">${nav}</div>`;fixLinks(el);typo(el);magnets(el);}
 function sendBooking(btn){const b=state.bk,f=$("#bform");Object.assign(b,{name:f.name.value.trim(),phone:f.phone.value.trim(),msg:f.msg.value.trim(),ok:f.ok.checked});const err=f.querySelector(".err");
@@ -2526,16 +2577,20 @@ function sendBooking(btn){const b=state.bk,f=$("#bform");Object.assign(b,{name:f
  deliver(btn,err,{type:"booking",data:{service:svc.slug,serviceName:`${svc.group} · ${svc.name}`,price:svc.price,date:b.day,window:b.win,name:b.name,phone:b.phone,comment:b.msg},subject:`Запись: ${svc.name} — ${b.name}`,body},mode=>{
   b.done=(mode==="server"?sentView("Заявка отправлена",`Администратор перезвонит, чтобы подтвердить ${day}, ${b.win}. Если планы изменятся — ${SITE.phone}.`,body,false):sentView("Заявка готова к отправке",`Мы открыли письмо в почтовом приложении — отправьте его, и администратор перезвонит, чтобы подтвердить ${day}, ${b.win}.`,body))+`<div class="row mt3">${BTN("#/journal/prep","Как подготовиться")}${BTN(SITE.dk+svc.dk,"Выбрать время в DIKIDI","btn-o",false)}</div>`;renderWiz();});}
 
-P["/checkout"]=()=>{const c=state.cart;if(!c.length)return `<section class="wrap pt-page" style="padding-bottom:7rem"><h1 class="h1">Оформление</h1><div class="empty-box mt4"><p class="serif">Корзина пуста</p><div class="mt2">${BTN("#/shop","В магазин")}</div></div></section>`;return `
+P["/checkout"]=()=>{const c=state.cart;if(!c.length)return `<section class="wrap pt-page" style="padding-bottom:7rem"><h1 class="h1">Оформление</h1><div class="empty-box mt4"><p class="serif">Корзина пуста</p><div class="mt2">${BTN("#/shop","В магазин")}</div></div></section>`;if(API_ON)return `<section class="wrap pt-page" style="padding-bottom:7rem">${CR([["Корзина","#/cart"],["Оформление"]])}<h1 class="h1 mt3">Оформление заказа</h1>
+<div class="split-l mt4 cols-16-1" style="align-items:start"><div class="card reg-need"><p class="eyebrow">Почти готово</p><h2 class="h2 mt2">Войдите или зарегистрируйтесь</h2><p class="lead mt2">По условиям <a href="#/oferta">публичной оферты</a> (п. 2.1) заказ товаров оформляется после регистрации. Корзина сохранится — после входа вы сразу перейдёте к оплате.</p>
+ <div class="row mt3">${BTN("#/account","Войти или зарегистрироваться")}</div><p class="xs muted mt2">Регистрация — через VK ID или Яндекс ID, около минуты. Подтверждение заказа придёт на e-mail.</p></div>
+<aside class="card sticky order-sum"><p class="eyebrow">Ваш заказ</p><ul>${c.map(i=>`<li><span>${esc(i.name)} × ${i.q}</span><span>${rub(i.price*i.q)}</span></li>`).join("")}</ul><div class="row between hair sum-total"><span>Итого</span><span class="serif">${rub(cartTotal())}</span></div></aside></div></section>`;
+return `
 <section class="wrap pt-page" style="padding-bottom:7rem">${CR([["Корзина","#/cart"],["Оформление"]])}<h1 class="h1 mt3">Оформление заказа</h1>
-<div class="split-l mt4 cols-16-1" style="align-items:start"><form id="cform" novalidate class="lead-form"><div class="grid g2 gap-15"><label><span class="flabel">Имя</span><input class="field" name="name" required autocomplete="name"></label><label><span class="flabel">Телефон</span><input class="field" name="phone" type="tel" inputmode="tel" required placeholder="+7" autocomplete="tel"></label></div><label><span class="flabel">Комментарий к заказу</span><textarea class="field" name="msg" rows="3" placeholder="Удобное время получения, вопросы"></textarea></label><label class="row xs consent"><input type="checkbox" name="ok" required> <span>Согласен(на) на обработку персональных данных</span></label><p class="err" role="alert"></p><div><button class="btn btn-d sun">Отправить заказ <span class="ar">→</span></button></div><p class="xs muted">Администратор свяжется с вами, подтвердит наличие, способ получения и оплаты.</p></form>
+<div class="split-l mt4 cols-16-1" style="align-items:start"><form id="cform" novalidate class="lead-form"><div class="grid g2 gap-15"><label><span class="flabel">Имя</span><input class="field" name="name" required autocomplete="name"></label><label><span class="flabel">Телефон</span><input class="field" name="phone" type="tel" inputmode="tel" required placeholder="+7" autocomplete="tel"></label></div><label><span class="flabel">Комментарий к заказу</span><textarea class="field" name="msg" rows="3" placeholder="Удобное время получения, вопросы"></textarea></label><label class="row xs consent"><input type="checkbox" name="ok" required> <span>${CONSENT_LABEL}</span></label><p class="err" role="alert"></p><div><button class="btn btn-d sun">Отправить заказ <span class="ar">→</span></button></div><p class="xs muted">Администратор свяжется с вами, подтвердит наличие, способ получения и оплаты.</p></form>
 <aside class="card sticky order-sum"><p class="eyebrow">Ваш заказ</p><ul>${c.map(i=>`<li><span>${i.name} × ${i.q}</span><span>${rub(i.price*i.q)}</span></li>`).join("")}</ul><div class="row between hair sum-total"><span>Итого</span><span class="serif">${rub(cartTotal())}</span></div></aside></div></section>`;};
 
 /* =====================================================================
    БЕЗОПАСНОСТЬ (в браузере). Настоящую защиту денег, бонусов и аккаунтов
    даёт только сервер: здесь — всё, что можно сделать на стороне страницы.
    ===================================================================== */
-let API_ON=false;const CLIENT_DEMO=true;   /* кабинет работает с сервером и базой данных */
+let API_ON=!!CONFIG.api&&/^https?:$/.test(location.protocol);   /* кабинет работает с сервером и базой данных */
 const PBKDF2_IT=600000;                                   /* итераций PBKDF2-SHA256 (рекомендация OWASP) */
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 const newSalt=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return hex(a.buffer);};
@@ -2568,7 +2623,7 @@ function sanUA(d){if(!d||typeof d!=="object"||!d.user||typeof d.user!=="object")
  d.bonus=N(d.bonus,0,1e6);d.pay=PAYS.some(p=>p.k===d.pay)?d.pay:"sbp";
  d.addresses=A(d.addresses,20).map(a=>({id:S(a.id,20),label:S(a.label,20),text:S(a.text,200),note:S(a.note,150),def:!!a.def}));
  d.bookings=A(d.bookings).map(b=>({...b,id:S(b.id,20),svc:S(b.svc,30),fmt:b.fmt==="home"?"home":"studio",date:/^\d{4}-\d{2}-\d{2}$/.test(b.date||"")?b.date:"",time:/^\d{1,2}:\d{2}$/.test(b.time||"")?b.time:"",addr:S(b.addr,250),master:S(b.master,40),price:N(b.price,0,1e6),paid:N(b.paid,0,1e6),disc:N(b.disc,0,1e6),pay:S(b.pay,10),online:N(b.online,0,1e6),due:b.due===true,total:N(b.total,0,1e6),status:BK_ST[b.status]?b.status:"pending",eta:N(b.eta,0,9e15),rate:N(b.rate,0,5),review:S(b.review,1000)}));
- d.orders=A(d.orders).map(o=>({...o,id:S(o.id,12),at:N(o.at,0,9e15),items:A(o.items,50).map(i=>({slug:S(i.slug,40),q:N(i.q,1,99)})),total:N(o.total,0,1e7),ship:o.ship==="pickup"?"pickup":"courier",addr:S(o.addr,250),pay:S(o.pay,10),online:N(o.online,0,1e7),due:o.due===true,st:N(o.st,0,3),eta:N(o.eta,0,9e15)}));
+ d.orders=A(d.orders).map(o=>({...o,id:S(o.id,12),at:N(o.at,0,9e15),items:A(o.items,50).map(i=>({slug:S(i.slug,40),q:N(i.q,1,99)})),total:N(o.total,0,1e7),shipping:N(o.shipping,0,1e5),ship:["pickup","courier","ya_express","ya_day","ya_pvz"].includes(o.ship)?o.ship:"courier",dlv:o.dlv&&typeof o.dlv==="object"?{kind:S(o.dlv.kind,8),label:S(o.dlv.label,60),phase:S(o.dlv.phase,10),track:/^https:\/\//.test(o.dlv.track||"")?S(o.dlv.track,500):"",courier:S(o.dlv.courier,200),eta:S(o.dlv.eta,80),ext:!!o.dlv.ext}:null,addr:S(o.addr,250),pay:S(o.pay,10),online:N(o.online,0,1e7),due:o.due===true,st:N(o.st,0,3),eta:N(o.eta,0,9e15)}));
  d.promos=A(d.promos,30).map(p=>typeof p==="string"?{c:S(p,30),h:""}:{c:S(p.c,30),h:/^[0-9a-f]{64}$/.test(p.h||"")?p.h:""});
  if(d.inbox)d.inbox=A(d.inbox,100).map(n=>({id:S(n.id,20),k:S(n.k,20),t:S(n.t,120),x:S(n.x,400),at:N(n.at,0,9e15),go:S(n.go,20),read:!!n.read}));
  if(d.learn&&typeof d.learn==="object"){const l=d.learn;d.learn={...l,until:N(l.until,0,9e15),auto:!!l.auto,pay:S(l.pay,10),hist:A(l.hist,100),done:l.done&&typeof l.done==="object"?l.done:{},quiz:l.quiz&&typeof l.quiz==="object"?l.quiz:{},hw:l.hw&&typeof l.hw==="object"?l.hw:{},notes:l.notes&&typeof l.notes==="object"?l.notes:{},chk:l.chk&&typeof l.chk==="object"?l.chk:{}};}
@@ -2610,7 +2665,7 @@ const ACC_SVC=[["basic",2500],["organic",2800],["premium",3800],["express",3000]
 const PAYS=[
  {k:"sbp",t:"СБП по QR-коду",d:"Оплата с телефона за пару секунд",ic:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2M14 18h2v2h4v-2"/>'},
  {k:"card",t:"Картой при визите",d:"Терминал у мастера и в студии",ic:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>'},
- {k:"online",t:"Оплатить онлайн сейчас",d:"СБП, карта или SberPay на защищённой странице ЮKassa",ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l2 2 4-4"/>'},
+ {k:"online",t:"Оплатить онлайн сейчас",get d(){return SITE_FEAT.payName==="Продамус"?"Карта, СБП или рассрочка на защищённой странице Продамуса":"СБП, карта или SberPay на защищённой странице ЮKassa";},ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l2 2 4-4"/>'},
  {k:"cash",t:"Наличными",d:"Мастеру после процедуры",ic:'<rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/>'}
 ];
 const ORDER_ST=["Оформлен","Собран","В пути","Доставлен"];
@@ -2650,7 +2705,7 @@ const ACC_GROUPS=[["",[["overview","Обзор"],["notify","Уведомлени
 const ACC_TABS=ACC_GROUPS.flatMap(g=>g[1]);
 
 /* ---------- данные ---------- */
-const acc={tab:"overview",bkFilter:"up",login:{mode:"signin",step:"start"},sheet:null,timer:null};
+const acc={tab:"overview",bkFilter:"up",login:{mode:"signup",step:"start"},sheet:null,timer:null};
 const ukeyRaw=v=>{let d=String(v||"").replace(/\D/g,"");if(d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return d;};
 const accLoad=()=>{if(API_ON){LS.set("sz-acc",null);LS.set("sz-users",null);LS.set("sz-sess",null);return null;}const ss=LS.get("sz-sess",null),U=LS.get("sz-users",{})||{};if(!ss||!ss.k||ss.exp<Date.now()||!U[ss.k]||((U[ss.k].sv||0)!==ss.v)){LS.set("sz-acc",null);return null;}const d=sanUA(LS.get("sz-acc",null));if(!d||ukeyRaw(d.user.phone)!==ss.k){LS.set("sz-acc",null);return null;}return d;};
 let UA=accLoad();
@@ -2659,7 +2714,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const svcName=k=>(SERVICES.find(s=>s.slug===k)||{}).name||k;
 const svcPrice=(k,fmt)=>{const r=ACC_SVC.find(x=>x[0]===k);const p=r?r[1]:0;return fmt==="home"?p+ACC_CFG.homeExtra:p;};
-const payName=k=>(PAYS.find(p=>p.k===k)||PAYS[0]).t; const paysAvail=()=>PAYS.filter(p=>p.k!=="online"||!API_ON||SITE_FEAT.pay);
+const payName=k=>(PAYS.find(p=>p.k===k)||PAYS[0]).t; const paysAvail=()=>API_ON&&SITE_FEAT.prepay?PAYS.filter(p=>p.k==="online"):PAYS.filter(p=>p.k!=="online"||!API_ON||SITE_FEAT.pay);
 const msk=(date,time)=>Date.parse(`${date}T${time}:00+03:00`);
 const isoDay=off=>studioDays(off+1)[off].iso;
 const fmtDate=(iso,o={day:"numeric",month:"long",weekday:"short"})=>new Intl.DateTimeFormat("ru-RU",{timeZone:"UTC",...o}).format(new Date(iso+"T12:00:00Z"));
@@ -2709,18 +2764,18 @@ function accLogin(){const L=acc.login;L.mode=L.mode||"signup";L.step=L.step||"st
   ${ACC_CFG.demo?`<p class="xs muted mt1">Демо-режим: подставлены данные-пример. При настоящем подключении они придут из ${PROV[L.prov].n}.</p>`:""}
   <form class="ac-form mt2" data-acform="check" novalidate><label><span class="flabel">Имя</span><input class="field" name="name" autocomplete="given-name" required value="${esc(L.name)}"></label>
   <label><span class="flabel">Телефон${L.phoneLocked?" · подтверждён":""}</span><input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required value="${esc(L.phone)}" ${L.phoneLocked?`readonly aria-readonly="true" title="Телефон подтверждён через ${PROV[L.prov].n}"`:""}></label>
-  <label><span class="flabel">E-mail</span><input class="field" name="email" type="email" autocomplete="email" value="${esc(L.email)}" placeholder="для чеков, по желанию"></label>
+  <label><span class="flabel">E-mail</span><input class="field" name="email" type="email" autocomplete="email" required value="${esc(L.email)}" placeholder="для подтверждений и чеков"></label>
   <p class="err" role="alert"></p><button class="btn btn-d ac-wide mt3">Далее <span class="ar">→</span></button></form>`;
  else if(L.step==="pass")body=`<p class="eyebrow">${L.reset?"Новый пароль":"Шаг 2 из 2"}</p><h2 class="serif ac-lh">${L.reset?"Задайте новый пароль":"Придумайте пароль"}</h2><p class="muted sm mt2">${L.reset?"Придумайте новый пароль для входа по телефону или почте.":"Без пароля аккаунт не создать: он нужен, чтобы входить по телефону или почте, даже если "+PROV[L.prov].n+" будет недоступен."}</p>
   <form class="ac-form mt3" data-acform="pass" novalidate><label class="ac-pwf"><span class="flabel">Пароль</span><input class="field" name="pw" type="password" autocomplete="new-password" required data-acpw>${eye}</label>
   <div class="ac-meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="xs ac-meter-t" aria-live="polite">&nbsp;</p>
   <label class="ac-pwf"><span class="flabel">Повторите пароль ещё раз</span><input class="field" name="pw2" type="password" autocomplete="new-password" required data-acpw2>${eye}</label><span class="ac-match xs" aria-live="polite"></span>
   <ul class="ac-req" aria-live="polite"><li data-r="len">${ic("check",14)} Минимум 8 символов</li><li data-r="up">${ic("check",14)} Хотя бы одна заглавная буква</li><li data-r="dig">${ic("check",14)} Хотя бы одна цифра</li><li data-r="eq">${ic("check",14)} Пароли совпадают</li></ul>
-  ${L.reset?"":`<label class="row xs consent mt2"><input type="checkbox" name="ok"> <span>Согласен(на) на обработку персональных данных</span></label>`}<p class="err" role="alert"></p>
-  <button class="btn ac-gold ac-wide mt2" data-acpwbtn ${CLIENT_DEMO?"":"disabled"}>${L.reset?"Сохранить пароль":"Создать аккаунт"} <span class="ar">→</span></button>${L.reset?"":`<button type="button" class="link xs mt2 ac-backlink" data-acstep="check">← Изменить данные</button>`}</form>`;
- else if(L.mode==="signup")body=`${tabs}<h2 class="serif ac-lh mt3">Создайте аккаунт</h2><p class="demo-hint mt2">Демо: нажмите VK или Яндекс, поменяйте данные как хотите и придумайте любой пароль.</p><p class="muted sm mt2">Выберите, через что зарегистрироваться. Имя и телефон заполнятся сами, останется придумать пароль.</p>${provBtns("signup","Продолжить с")}
+  ${L.reset?"":`<label class="row xs consent mt2"><input type="checkbox" name="ok"> <span>${CONSENT_LABEL}</span></label>`}<p class="err" role="alert"></p>
+  <button class="btn ac-gold ac-wide mt2" data-acpwbtn disabled>${L.reset?"Сохранить пароль":"Создать аккаунт"} <span class="ar">→</span></button>${L.reset?"":`<button type="button" class="link xs mt2 ac-backlink" data-acstep="check">← Изменить данные</button>`}</form>`;
+ else if(L.mode==="signup")body=`${tabs}<h2 class="serif ac-lh mt3">Создайте аккаунт</h2><p class="muted sm mt2">Выберите, через что зарегистрироваться. Имя и телефон заполнятся сами, останется придумать пароль.</p>${provBtns("signup","Продолжить с")}
   <p class="xs muted ac-safe">${ic("check",14)} Мы не получаем доступ к вашим сообщениям, друзьям и фото</p><p class="sm mt3">Уже есть аккаунт? <button type="button" class="link" data-aclmode="signin">Войти</button></p>`;
- else body=`${tabs}<h2 class="serif ac-lh mt3">С возвращением</h2><p class="demo-hint mt2">Демо: введите <b>любой</b> телефон или e-mail и <b>любой</b> пароль — откроется личный кабинет с примерами записей, заказов и бонусов.</p><form class="ac-form mt2" data-acform="signin" novalidate><label><span class="flabel">Телефон или e-mail</span><input class="field" name="login" autocomplete="username" required value="${esc(L.login||"")}" placeholder="+7 или name@mail.ru"></label>
+ else body=`${tabs}<h2 class="serif ac-lh mt3">С возвращением</h2><form class="ac-form mt2" data-acform="signin" novalidate><label><span class="flabel">Телефон или e-mail</span><input class="field" name="login" autocomplete="username" required value="${esc(L.login||"")}" placeholder="+7 или name@mail.ru"></label>
   <label class="ac-pwf"><span class="flabel">Пароль</span><input class="field" name="pw" type="password" autocomplete="current-password" required>${eye}</label>
   <div class="row between mt1"><span></span><button type="button" class="link xs" data-acforgot>Забыли пароль?</button></div><p class="err" role="alert"></p>
   <button class="btn btn-d ac-wide mt2">Войти <span class="ar">→</span></button></form><div class="ac-or"><span>или</span></div>${provBtns("signin","Войти с")}<p class="sm mt3">Нет аккаунта? <button type="button" class="link" data-aclmode="signup">Зарегистрироваться</button></p>`;
@@ -2741,18 +2796,12 @@ function oauthStart(prov,mode){const L=acc.login;const cfg=(ACC_CFG.oauth||{})[p
   Object.assign(L,{name:L.reset&&u?u.data.user.name:demo.name,phone:demo.phone,email:demo.email,step:"check"});
   if(u&&!L.reset&&mode==="signup"){L.mode="signin";L.step="start";L.login=demo.phone;accRender();toast("Аккаунт с этим номером уже есть — войдите по паролю или через "+(u.prov||[]).map(p=>PROV[p].n).join(" / "));return;}
   accRender();},reduce()?200:1500);}
-function demoEnter(login,name){const v=String(login||"").trim();const isMail=v.includes("@");
- const dg=v.replace(/\D/g,"");const phone=!isMail&&dg.length>=10?fmtPhone(dg.length===10?"7"+dg:dg):"+7 (911) 123-45-67";
- const nm=(name||"").trim()||(isMail?v.split("@")[0].replace(/[._-]+/g," ").replace(/(^|\s)\S/g,c=>c.toUpperCase()):"Анна");
- const data=accSeed(nm,phone);if(isMail)data.user.email=v.slice(0,100);data.user.prov=["vk"];
- const U=USERS(),k=ukey(phone);U[k]={salt:"demo",hash:"demo",prov:["vk"],email:isMail?ukey(v):"",data};saveUsers(U);
- acc.welcome=true;accEnter(k,U[k]);toast("Добро пожаловать, "+esc(nm)+"! Это демо — данные вымышленные");}
 function accEnter(k,u){UA=sanUA(u.data);u.data=UA;sessStart(k,u);UA.user.prov=u.prov||[];accSave();acc.tab="overview";acc.login={mode:"signin",step:"start"};accRender();window.scrollTo({top:0,behavior:reduce()?"auto":"smooth"});}
 function accStore(){if(!UA)return;const U=USERS(),k=ukey(UA.user.phone);if(U[k]){U[k].data=UA;U[k].email=UA.user.email?ukey(UA.user.email):"";U[k].prov=UA.user.prov||U[k].prov;saveUsers(U);}}
 function pwLive(f){const p=f.querySelector("[data-acpw]").value,p2=f.querySelector("[data-acpw2]").value,sc=pwScore(p);
  const ok=pwOk(p),lv=p?(ok?Math.max(2,sc):1):0;const m=f.querySelector(".ac-meter");m.dataset.s=lv;f.querySelector(".ac-meter-t").textContent=p?(ok?"Пароль: "+PW_T[lv].toLowerCase():"Пароль пока не подходит"):" ";const er=f.querySelector(".err");if(er)er.textContent="";
  const r={len:p.length>=8,up:/[A-ZА-ЯЁ]/.test(p),dig:/\d/.test(p),eq:!!p&&p===p2};{const i2=f.querySelector("[data-acpw2]"),mt=f.querySelector(".ac-match"),st=!p2?"":p===p2?"ok":p.startsWith(p2)?"":"bad";i2.classList.toggle("ac-ok",st==="ok");i2.classList.toggle("ac-bad",st==="bad");if(mt){mt.className="ac-match xs "+st;mt.textContent=st==="ok"?"✓ Пароли совпадают":st==="bad"?"Пароли не совпадают":"";}}Object.entries(r).forEach(([k,v])=>f.querySelector(`[data-r="${k}"]`).classList.toggle("ok",v));
- f.querySelector("[data-acpwbtn]").disabled=CLIENT_DEMO?false:!(r.len&&r.up&&r.dig&&r.eq);}
+ f.querySelector("[data-acpwbtn]").disabled=!(r.len&&r.up&&r.dig&&r.eq);}
 
 /* ---------- каркас ---------- */
 function accShell(){const u=UA.user,t=tier(),ini=(u.name||"?").trim()[0].toUpperCase();const up=UA.bookings.filter(b=>["pending","confirmed","enroute","arrived"].includes(b.status)).length;const act=UA.orders.filter(o=>o.st<3).length;
@@ -2826,8 +2875,10 @@ function tBookings(){const F={up:b=>["pending","confirmed","enroute","arrived"].
 
 /* ---------- заказы ---------- */
 function orderCard(o,brief=false,i=0){const items=o.items.map(it=>({...it,p:PRODUCTS.find(p=>p.slug===it.slug)})).filter(x=>x.p);const live=o.st<3;
- const etaTxt=live?(o.st===0?"Заказ принят — администратор подтвердит наличие":o.ship==="pickup"?(o.st>=1?"Готов к выдаче в студии":"Собираем заказ"):o.st===1?"Собран, скоро передадим курьеру":o.eta>Date.now()?`Курьер приедет через <b class="ac-cd" data-cd="${o.eta}">${left(o.eta-Date.now())}</b>`:"Передан курьеру"):(o.ship==="pickup"?"Получен в студии":"Доставлен");
+ const dl=o.dlv&&o.dlv.ext&&!["quoted"].includes(o.dlv.phase)?o.dlv:null;
+ const etaTxt=dl&&live?esc(dl.label)+(dl.eta&&dl.phase!=="done"?` · ${esc(dl.eta)}`:""):live?(o.st===0?"Заказ принят — администратор подтвердит наличие":o.ship==="pickup"?(o.st>=1?"Готов к выдаче в студии":"Собираем заказ"):o.st===1?"Собран, скоро передадим курьеру":o.eta>Date.now()?`Курьер приедет через <b class="ac-cd" data-cd="${o.eta}">${left(o.eta-Date.now())}</b>`:"Передан курьеру"):(o.ship==="pickup"?"Получен в студии":"Доставлен");
  return `<article class="ac-ord${live?" live":""}" style="--i:${i}"><div class="row between ac-ord-top"><div><p class="xs muted">Заказ №${o.id} · ${new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long"}).format(o.at)}</p><p class="ac-ord-eta">${live?ic("car",16):ic("check",16)} ${etaTxt}</p></div><b class="serif">${rub(o.total)}</b></div>
+ ${o.ship.startsWith("ya_")&&!brief?`<div class="ac-dlv${dl?" on":""}"><span class="ac-dlv-ic">${ic(o.ship==="ya_express"?"car":o.ship==="ya_pvz"?"pin":"box",16)}</span><div><b>Яндекс Доставка · ${o.ship==="ya_express"?"курьер сегодня":o.ship==="ya_pvz"?"пункт выдачи":"курьер в другой день"}</b><small>${dl?esc(dl.label)+(dl.courier?" · "+esc(dl.courier):""):"Студия вызовет курьера, когда соберёт заказ"}</small></div>${dl&&dl.track&&dl.phase!=="done"?`<a class="btn btn-d ac-sm" href="${esc(dl.track)}" target="_blank" rel="noopener noreferrer">Отследить ${ic("route",14)}</a>`:""}</div>`:""}
  <ol class="ac-track ac-track-d" style="--p:${o.st/3}">${ORDER_ST.map((s,j)=>`<li class="${j<=o.st?"on":""}${j===o.st&&live?" cur":""}"><i></i><span>${s}</span></li>`).join("")}</ol>
  ${brief?"":`<ul class="ac-items">${items.map(x=>`<li><span class="ac-thumb">${x.p.img&&IMG[x.p.img]?`<img src="${SRC(IMG[x.p.img],200)}" alt="" loading="lazy">`:ic("box",18)}</span><span>${esc(x.p.name)}<small class="muted"> × ${x.q}</small></span><span>${rub(x.p.price*x.q)}</span></li>`).join("")}</ul>
  <div class="ac-ord-meta xs muted"><span>${ic(o.ship==="pickup"?"studio":"pin",14)} ${o.ship==="pickup"?"Самовывоз":"Курьер"}: ${esc(o.addr)}</span><span>${ic("payment",14)} ${payName(o.pay)}</span></div>
@@ -2896,7 +2947,7 @@ const prodImg=(p,w=300)=>p.img&&IMG[p.img]?`<img src="${SRC(IMG[p.img],w)}" alt=
 function tCart(){const it=cartItems();acc.co=acc.co||{ship:"courier",addr:"",pay:UA.pay,bon:false};const c=acc.co;
  if(!c.addr&&UA.addresses.length){const a=UA.addresses.find(a=>a.def)||UA.addresses[0];c.addr=a.text+(a.note?", "+a.note:"");}
  const sum=it.reduce((a,x)=>a+x.p.price*x.q,0),cnt=it.reduce((a,x)=>a+x.q,0),old=it.reduce((a,x)=>a+(x.p.old||x.p.price)*x.q,0);
- const ship=c.ship==="pickup"?0:(sum>=ACC_CFG.freeShip?0:ACC_CFG.ship),maxB=Math.min(UA.bonus,Math.floor(sum*ACC_CFG.bonusMax)),bon=c.bon?maxB:0,total=sum+ship-bon;
+ if(!shipOpts().some(o=>o[0]===c.ship))c.ship="pickup";const yq=c.ship.startsWith("ya_")?shipQuote(c,it):null;const ship=c.ship==="pickup"?0:yq?(yq.price??0):(sum>=ACC_CFG.freeShip?0:ACC_CFG.ship),maxB=Math.min(UA.bonus,Math.floor(sum*ACC_CFG.bonusMax)),bon=c.bon?maxB:0,total=sum+ship-bon;
  const rec=PRODUCTS.filter(p=>!state.cart.some(i=>i.slug===p.slug)).slice(0,3);
  if(!it.length)return `<div class="ac-anim">${sec("Корзина")}<div class="ac-empty">${ic("cart",34)}<p class="serif">В корзине пока пусто</p><p class="sm">Загляните в магазин — там лосьоны и уход за загаром.</p><a class="btn btn-d ac-sm" href="#/shop">В магазин</a></div>
   ${state.favs.size?`${sec("Из избранного")}<div class="ac-prods">${[...state.favs].map(s=>PRODUCTS.find(p=>p.slug===s)).filter(Boolean).slice(0,3).map(prodCard).join("")}</div>`:""}</div>`;
@@ -2907,15 +2958,42 @@ function tCart(){const it=cartItems();acc.co=acc.co||{ship:"courier",addr:"",pay
    <div class="ac-cpr"><b class="serif">${rub(x.p.price*x.q)}</b>${x.p.old?`<s class="xs muted">${rub(x.p.old*x.q)}</s>`:""}</div></div>`).join("")}
    <button class="ac-lnk ac-clear" data-acclear>Очистить корзину</button></div>
   <aside class="ac-sumc card"><p class="eyebrow">Ваш заказ</p>
-   <p class="flabel mt2">Получение</p><div class="ac-seg ac-seg-f">${[["courier","Курьер"],["pickup","Самовывоз"]].map(([k,n])=>`<button class="${c.ship===k?"on":""}" data-acship="${k}">${n}</button>`).join("")}</div>
-   ${c.ship==="courier"?(UA.addresses.length?`<select class="field ac-sel" data-acaddrsel aria-label="Адрес доставки">${UA.addresses.map(a=>{const v=a.text+(a.note?", "+a.note:"");return `<option value="${esc(v)}" ${c.addr===v?"selected":""}>${esc(a.label)}: ${esc(a.text)}</option>`;}).join("")}</select>`:`<button class="ac-lnk" data-acaddr="new">+ Добавить адрес доставки</button>`)+`<p class="xs muted mt1">${sum>=ACC_CFG.freeShip?"Бесплатная доставка":"Бесплатно от "+rub(ACC_CFG.freeShip)+" · ещё "+rub(ACC_CFG.freeShip-sum)}</p>`:`<p class="xs muted mt1">${ic("studio",13)} ${SITE.street}, ${SITE.detail} · ${SITE.hours}</p>`}
+   <p class="flabel mt2">Получение</p>${shipBlock(c,sum,it)}
+   ${c.ship==="ya_pvz"?pvzBlock(c):c.ship!=="pickup"?(UA.addresses.length?`<select class="field ac-sel" data-acaddrsel aria-label="Адрес доставки">${UA.addresses.map(a=>{const v=a.text+(a.note?", "+a.note:"");return `<option value="${esc(v)}" ${c.addr===v?"selected":""}>${esc(a.label)}: ${esc(a.text)}</option>`;}).join("")}</select>`:`<button class="ac-lnk" data-acaddr="new">+ Добавить адрес доставки</button>`)+(c.ship==="courier"||!c.ship.startsWith("ya_")?`<p class="xs muted mt1">${sum>=ACC_CFG.freeShip?"Бесплатная доставка":"Бесплатно от "+rub(ACC_CFG.freeShip)+" · ещё "+rub(ACC_CFG.freeShip-sum)}</p>`:shipNote(c)):`<p class="xs muted mt1">${ic("studio",13)} ${SITE.street}, ${SITE.detail} · ${SITE.hours}</p>`}
    <p class="flabel mt2">Оплата</p><select class="field ac-sel" data-acpaysel aria-label="Способ оплаты">${paysAvail().map(p=>`<option value="${p.k}" ${c.pay===p.k?"selected":""}>${p.t}</option>`).join("")}</select>
    ${maxB?`<label class="ac-sw ac-sw-s"><span><b>Списать ${maxB} бонусов</b><small class="muted">доступно ${UA.bonus}</small></span><input type="checkbox" data-acbon ${c.bon?"checked":""}><i></i></label>`:""}
    <div class="ac-sum-r mt2"><span>Товары, ${cnt} шт.</span><span>${rub(old)}</span></div>${old>sum?`<div class="ac-sum-r ac-g"><span>Скидка</span><span>−${rub(old-sum)}</span></div>`:""}
-   <div class="ac-sum-r"><span>Доставка</span><span>${ship?rub(ship):"бесплатно"}</span></div>${bon?`<div class="ac-sum-r ac-g"><span>Бонусы</span><span>−${rub(bon)}</span></div>`:""}
+   <div class="ac-sum-r"><span>Доставка</span><span>${yq&&yq.price==null?"—":ship?rub(ship):"бесплатно"}</span></div>${bon?`<div class="ac-sum-r ac-g"><span>Бонусы</span><span>−${rub(bon)}</span></div>`:""}
    <div class="ac-sum-r ac-tot"><span>Итого</span><b class="serif">${rub(total)}</b></div><p class="xs muted">+${Math.round(total*ACC_CFG.bonusRate)} бонусов после получения</p>
-   <p class="err" role="alert"></p><button class="btn ac-gold ac-wide mt2" data-acorder>Оформить заказ <span class="ar">→</span></button></aside></div>
+   ${API_ON?`<label class="row xs offer-ok mt2"><input type="checkbox" data-acoffer ${c.offer?"checked":""}> <span>${OFFER_LABEL}</span></label>`:""}<p class="err" role="alert"></p><button class="btn ac-gold ac-wide mt2" data-acorder ${(yq&&yq.price==null)||(API_ON&&!c.offer)?"disabled":""}>${yq&&yq.loading?"Считаем доставку…":"Оформить заказ"} <span class="ar">→</span></button></aside></div>
  ${rec.length?`${sec("С этим покупают")}<div class="ac-prods">${rec.map(prodCard).join("")}</div>`:""}</div>`;}
+/* ---------- способы получения ---------- */
+function shipOpts(){const o=[["pickup","Самовывоз из студии","Гатчинская, 28 · бесплатно","studio"]];
+ if(API_ON&&SITE_DLV.express)o.push(["ya_express","Курьером сегодня","по Санкт-Петербургу · 1–2 часа","car"]);
+ if(API_ON&&SITE_DLV.day)o.push(["ya_day","Курьером в другой день","по Санкт-Петербургу · удобный интервал","box"]);
+ if(API_ON&&SITE_DLV.pvz)o.push(["ya_pvz","Пункт выдачи","по всей России · Яндекс Доставка","pin"]);
+ if(!API_ON||SITE_DLV.own)o.push(["courier","Курьер студии","по Санкт-Петербургу","route"]);return o;}
+function shipBlock(c,sum,it){return `<div class="ac-ships" role="radiogroup" aria-label="Способ получения">${shipOpts().map(([k,t,d,i])=>{const on=c.ship===k;let pr;
+  if(k==="pickup")pr="0 ₽";else if(k==="courier")pr=sum>=ACC_CFG.freeShip?"бесплатно":rub(ACC_CFG.ship);
+  else{const q=on?c.q:null;pr=k==="ya_pvz"&&!(c.pvz&&c.pvz.sel)?"выбрать пункт":k!=="ya_pvz"&&!c.addr?"нужен адрес":q&&q.loading?'<i class="ac-dots"><b></b><b></b><b></b></i>':q&&q.price!=null?(q.price?rub(q.price):"бесплатно"):q&&q.err?"недоступно":"рассчитать";}
+  return `<button type="button" class="ac-ship${on?" on":""}" data-acship="${k}" role="radio" aria-checked="${on}"><span class="ac-ship-ic">${ic(i,18)}</span><span class="ac-ship-t"><b>${t}</b><small>${d}</small></span><span class="ac-ship-p">${pr}</span></button>`;}).join("")}</div>`;}
+function pvzBlock(c){const p=c.pvz||{};const sel=p.sel;
+ return `<div class="ac-pvz mt2">${sel?`<div class="ac-pvz-sel"><span class="ac-ship-ic">${ic("pin",16)}</span><div><b>${esc(sel.name)}</b><small>${esc(sel.addr)}${sel.hours?" · "+esc(sel.hours):""}</small></div><button type="button" class="ac-lnk" data-pvzchange>Изменить</button></div>${shipNote(c)}`
+ :`<div class="ac-pvz-f"><input class="field" data-pvzcity placeholder="Город, например Казань" value="${esc(p.city||"")}" aria-label="Город для поиска пунктов выдачи" enterkeyhint="search"><button type="button" class="btn btn-d ac-sm" data-pvzfind>${p.loading?"Ищем…":"Найти"}</button></div>
+  ${p.err?`<p class="xs ac-warn mt1">${esc(p.err)}</p>`:""}${p.list?`<p class="xs muted mt1">Найдено пунктов: ${p.list.length}</p><input class="field mt1" data-pvzfilter placeholder="Улица или название" value="${esc(p.f||"")}" aria-label="Фильтр по адресу"><div class="ac-pvz-list" role="listbox" aria-label="Пункты выдачи">${p.list.filter(x=>!p.f||(x.name+" "+x.addr).toLowerCase().includes(p.f.toLowerCase())).slice(0,60).map(x=>`<button type="button" role="option" class="ac-pvz-i" data-pvzsel="${esc(x.id)}"><b>${esc(x.addr)}</b><small>${esc(x.name)}${x.hours?" · "+esc(x.hours):""}</small></button>`).join("")||`<p class="xs muted">Ничего не найдено</p>`}</div>`:`<p class="xs muted mt1">Доставка по России — до пункта выдачи (п. 5.9 оферты). Введите город и выберите удобный пункт.</p>`}`}</div>`;}
+function shipNote(c){const q=c.q;if(c.ship==="ya_pvz"&&!(c.pvz&&c.pvz.sel))return "";if(c.ship!=="ya_pvz"&&!c.addr)return `<p class="xs muted mt1">Выберите адрес — стоимость Яндекс Доставки рассчитается автоматически.</p>`;
+ if(q&&q.err)return `<p class="xs ac-warn mt1">${esc(q.err)} <button class="ac-lnk" data-acrequote>Пересчитать</button></p>`;
+ if(q&&q.price!=null)return `<p class="xs muted mt1">${ic("clock",13)} Доставим ${esc(q.eta)}${q.free?" · бесплатно для заказов от "+rub(SITE_DLV.free_from):""}. Курьера вызовет студия, когда соберёт заказ.</p>`;
+ return `<p class="xs muted mt1">Считаем стоимость доставки…</p>`;}
+/* цену считает только сервер; ответ привязан к корзине и адресу и живёт 15 минут */
+function shipQuote(c,it){const ad=c.ship==="ya_pvz"?(c.pvz&&c.pvz.sel?"pvz:"+c.pvz.sel.id:""):c.addr;const key=c.ship+"|"+ad+"|"+it.map(x=>x.slug+":"+x.q).join(",");
+ if(!ad)return {price:null};
+ if(c.q&&c.q.key===key&&!(c.q.at&&Date.now()-c.q.at>13*60e3))return c.q;
+ c.q={key,loading:true,price:null};
+ api("delivery_quote",{kind:{ya_day:"day",ya_pvz:"pvz"}[c.ship]||"express",addr:ad,items:it.map(x=>({slug:x.slug,q:x.q}))})
+  .then(j=>{if(!acc.co||acc.co.q!==c.q)return;c.q={key,at:Date.now(),...j.quote};accRender();})
+  .catch(er=>{if(!acc.co||acc.co.q!==c.q)return;c.q={key,price:null,err:er.message||"Не удалось рассчитать доставку"};accRender();});
+ return c.q;}
 function prodCard(p,i=0){const inC=state.cart.some(x=>x.slug===p.slug);return `<div class="ac-pc" style="--i:${i}"><a class="ac-pimg" href="#/shop/${p.slug}">${prodImg(p,400)}</a><button class="ac-heart${state.favs.has(p.slug)?" on":""}" data-acfav="${p.slug}" aria-label="${state.favs.has(p.slug)?"Убрать из избранного":"В избранное"}" aria-pressed="${state.favs.has(p.slug)}">♥</button>
  <div class="ac-pb"><a href="#/shop/${p.slug}"><b>${esc(p.name)}</b></a><small class="muted">${esc(p.desc)}</small><div class="row between ac-pf"><span><b class="serif">${rub(p.price)}</b>${p.old?` <s class="xs muted">${rub(p.old)}</s>`:""}</span><button class="ac-mini${inC?"":" ac-mini-d"}" data-acadd="${p.slug}">${inC?"✓ В корзине":"+ В корзину"}</button></div></div></div>`;}
 function tFavs(){const list=[...state.favs].map(s=>PRODUCTS.find(p=>p.slug===s)).filter(Boolean);
@@ -2997,14 +3075,15 @@ function bkSheet(){const s=acc.sheet,steps=s.fmt==="home"?["Формат","Ус�
  else if(key==="Адрес"){ok=!!(s.addr&&s.addr.trim());body=`<h2 class="serif ac-sht">Куда приехать?</h2><div class="ac-opts mt3">${UA.addresses.map(a=>{const v=a.text+(a.note?", "+a.note:"");return `<button class="ac-op${s.addr===v?" on":""}" data-bka="${esc(v)}"><span><b>${esc(a.label)}</b><small class="muted">${esc(v)}</small></span>${ic("pin",18)}</button>`;}).join("")}</div>
   <label class="mt3" style="display:block"><span class="flabel">Или другой адрес</span><input class="field" data-bkaddr value="${UA.addresses.some(a=>a.text+(a.note?", "+a.note:"")===s.addr)?"":esc(s.addr||"")}" placeholder="Улица, дом, подъезд, квартира"></label>`;}
  else{const price=svcPrice(s.svc,s.fmt),t=tier(),pr=s.promoInfo||(s.promoH&&ACC_CFG.promos[s.promoH]);const disc=Math.round(price*t.pct/100)+(pr?(pr.pct?Math.round(price*pr.pct/100):pr.sum):0);
-  const maxB=Math.min(UA.bonus,Math.floor((price-disc)*ACC_CFG.bonusMax)),useB=s.useBonus?maxB:0,total=Math.max(0,price-disc-useB);s.calc={price,disc:disc+useB,total,useB};ok=!!s.pay;
+  const maxB=Math.min(UA.bonus,Math.floor((price-disc)*ACC_CFG.bonusMax)),useB=s.useBonus?maxB:0,total=Math.max(0,price-disc-useB);s.calc={price,disc:disc+useB,total,useB};if(API_ON&&SITE_FEAT.prepay)s.pay="online";ok=!!s.pay;
   body=`<h2 class="serif ac-sht">Оплата и подтверждение</h2><div class="ac-pays ac-pays-s mt3" role="radiogroup">${paysAvail().map(p=>`<button role="radio" aria-checked="${s.pay===p.k}" class="ac-pay${s.pay===p.k?" on":""}" data-bkp="${p.k}"><span class="ac-ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.ic}</svg></span><span><b>${p.t}</b></span><i class="ac-radio"></i></button>`).join("")}</div>
   <div class="ac-sum mt3"><div class="ac-sum-h"><b class="serif">${svcName(s.svc)}</b><span class="xs muted">${s.fmt==="home"?"Выезд на дом":"Студия"} · ${fmtDate(s.date)}, ${s.time}</span><span class="xs muted">${ic("pin",13)} ${esc(s.fmt==="home"?s.addr:SITE.street+", "+SITE.detail)}</span></div>
    <div class="ac-sum-r"><span>Стоимость</span><span>${rub(price)}</span></div><div class="ac-sum-r ac-g"><span>Скидка ${t.name} −${t.pct}%</span><span>−${rub(Math.round(price*t.pct/100))}</span></div>
    ${pr?`<div class="ac-sum-r ac-g"><span>Промокод ${s.promo}</span><span>−${rub(pr.pct?Math.round(price*pr.pct/100):pr.sum)}</span></div>`:""}
    ${maxB?`<label class="ac-sw ac-sw-s"><span><b>Списать ${maxB} бонусов</b><small class="muted">доступно ${UA.bonus}</small></span><input type="checkbox" data-bkbonus ${s.useBonus?"checked":""}><i></i></label>`:""}
    <div class="ac-promo-in"><input class="field" data-bkpromo placeholder="Промокод" value="${esc(s.promo||"")}" aria-label="Промокод"><button type="button" class="ac-mini" data-bkpromoapply>Применить</button></div><p class="err" data-bkperr role="alert"></p>
-   <div class="ac-sum-r ac-tot"><span>К оплате</span><b class="serif">${rub(total)}</b></div><p class="xs muted">+${Math.round(total*ACC_CFG.bonusRate)} бонусов после визита</p></div>`;}
+   <div class="ac-sum-r ac-tot"><span>К оплате</span><b class="serif">${rub(total)}</b></div><p class="xs muted">+${Math.round(total*ACC_CFG.bonusRate)} бонусов после визита</p></div>
+  ${legalChecks(s,s.svc==="children")}`;ok=!!s.pay&&(!API_ON||(!!s.offer&&(s.svc!=="children"||!!s.guardian)));}
  const last=s.step===steps.length-1;
  return `<div class="ac-prog" style="--p:${(s.step+1)/steps.length}"><i></i></div><p class="xs muted ac-stp">Шаг ${s.step+1} из ${steps.length} · ${key}</p>
  <div class="ac-sbody ${s.dir||""}">${body}</div>
@@ -3038,7 +3117,9 @@ function accRender(sw){const r=$("#accRoot");if(!r)return;if(sw==="main"&&UA&&ac
 function accInd(){const nav=document.querySelector(".ac-nav"),on=nav&&nav.querySelector(".ac-tab.on");if(!on)return;const v=getComputedStyle(nav).flexDirection==="row";
  nav.style.setProperty("--ix",(v?on.offsetLeft:0)+"px");nav.style.setProperty("--iy",(v?0:on.offsetTop)+"px");nav.style.setProperty("--iw",on.offsetWidth+"px");nav.style.setProperty("--ih",on.offsetHeight+"px");
  if(v){const l=on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2;nav.scrollTo({left:l,behavior:reduce()?"auto":"smooth"});}}
-function accAfter(){accInd();capInputs(document.querySelector("#accRoot"));
+function accAfter(){if(UA&&API_ON){let a=null;try{a=sessionStorage.getItem("sz-after");if(a)sessionStorage.removeItem("sz-after");}catch(e){}
+ if(a)setTimeout(()=>{if(a==="cart"){acc.tab="cart";accRender();}else if(a.startsWith("bk:")){try{const d=JSON.parse(a.slice(3));openBk({fmt:d.fmt||"",svc:d.svc||"",date:d.date||""});}catch(e){}}},60);}
+ accInd();capInputs(document.querySelector("#accRoot"));
  document.querySelectorAll("#accRoot [data-count]").forEach(el=>{const n=+el.dataset.count;if(reduce()||!n){el.textContent=n;return;}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
  const otp=document.querySelectorAll(".ac-otp input");otp.forEach((inp,i)=>{inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,"").slice(-1);if(inp.value&&otp[i+1])otp[i+1].focus();if([...otp].every(x=>x.value))inp.form.requestSubmit();};
   inp.onkeydown=e=>{if(e.key==="Backspace"&&!inp.value&&otp[i-1])otp[i-1].focus();};inp.onpaste=e=>{const d=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,4);if(d.length){e.preventDefault();otp.forEach((x,j)=>x.value=d[j]||"");otp[Math.min(3,d.length-1)].focus();if(d.length===4)inp.form.requestSubmit();}};});
@@ -3052,18 +3133,15 @@ const busy=(f,on)=>{if(!f)return;f.classList.toggle("busy",on);f.querySelectorAl
 const fErr=(f,t)=>{const e=f.querySelector(".err");if(e){e.textContent=t;f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");}};
 
 document.addEventListener("submit",e=>{const f=e.target.closest("[data-acform]");if(!f)return;e.preventDefault();if(isBot(f)){fErr(f,"Слишком быстро — проверьте данные и нажмите ещё раз");f._t=0;return;}const k=f.dataset.acform,fd=new FormData(f),L=acc.login;
- if(k==="check"){const n=(fd.get("name")||"").trim(),p=(fd.get("phone")||"").replace(/\D/g,""),m=(fd.get("email")||"").trim();if(n.length<2)return fErr(f,"Введите имя");if(p.length!==11)return fErr(f,"Введите телефон полностью: +7 и 10 цифр");if(m&&!/^\S+@\S+\.\S+$/.test(m))return fErr(f,"Проверьте e-mail");
+ if(k==="check"){const n=(fd.get("name")||"").trim(),p=(fd.get("phone")||"").replace(/\D/g,""),m=(fd.get("email")||"").trim();if(n.length<2)return fErr(f,"Введите имя");if(p.length!==11)return fErr(f,"Введите телефон полностью: +7 и 10 цифр");if(!L.reset&&!m)return fErr(f,"Укажите e-mail — на него придут подтверждения записей и заказов");if(m&&!/^\S+@\S+\.\S+$/.test(m))return fErr(f,"Проверьте e-mail");
   const [,u]=findUser(p);if(L.reset&&!u)return fErr(f,"Аккаунт с таким номером не найден");if(!L.reset&&u)return fErr(f,"Этот номер уже зарегистрирован — войдите по паролю");
   Object.assign(L,{name:n,phone:fmtPhone(p),email:m,step:"pass"});accRender();}
- else if(k==="pass"){const pw=fd.get("pw")||"",pw2=fd.get("pw2")||"";
-   if(CLIENT_DEMO){demoEnter(L.phone||L.email||"",L.name);return;}
-   if(!pwOk(pw))return fErr(f,PW_ERR);if(pw!==pw2)return fErr(f,"Пароли не совпадают");if(!L.reset&&!fd.get("ok"))return fErr(f,"Нужно согласие на обработку данных");
+ else if(k==="pass"){const pw=fd.get("pw")||"",pw2=fd.get("pw2")||"";if(!pwOk(pw))return fErr(f,PW_ERR);if(pw!==pw2)return fErr(f,"Пароли не совпадают");if(!L.reset&&!fd.get("ok"))return fErr(f,"Нужно согласие на обработку данных");
   const salt=newSalt(),k2=ukey(L.phone);busy(f,true);pwHash(pw,salt).catch(()=>{busy(f,false);fErr(f,"Откройте сайт по защищённому адресу https://, чтобы создать пароль");return null;}).then(h=>{if(!h)return;busy(f,false);const U=USERS();
    if(L.reset){const u=U[k2];if(!u)return fErr(f,"Аккаунт не найден");u.salt=salt;u.hash=h;u.sv=(u.sv||0)+1;lockClear(k2);u.prov=[...new Set([...(u.prov||[]),L.prov])];saveUsers(U);accEnter(k2,u);toast("Пароль обновлён");return;}
    const data=ACC_CFG.demo?accSeed(L.name,L.phone):{user:{name:L.name,phone:L.phone,email:"",bday:"",skin:"normal",notify:{sms:true,tg:false,mail:false}},pay:"sbp",bonus:0,addresses:[],bookings:[],orders:[],promos:[]};
    data.user.email=L.email||"";data.user.prov=[L.prov];U[k2]={salt,hash:h,prov:[L.prov],email:L.email?ukey(L.email):"",data};saveUsers(U);acc.welcome=true;accEnter(k2,U[k2]);toast("Аккаунт создан. Добро пожаловать!");});}
- else if(k==="signin"){const lg=(fd.get("login")||"").trim(),pw=fd.get("pw")||"";L.login=lg;if(!lg||!pw)return fErr(f,"Введите что угодно в оба поля — это демо");
-   if(CLIENT_DEMO){demoEnter(lg);return;}
+ else if(k==="signin"){const lg=(fd.get("login")||"").trim(),pw=fd.get("pw")||"";L.login=lg;if(!lg||!pw)return fErr(f,"Введите телефон или e-mail и пароль");
   const lk=ukey(lg),w=lockLeft(lk);if(w)return fErr(f,`Слишком много попыток. Попробуйте через ${fmtWait(w)}`);
   let [k2,u]=findUser(lg);busy(f,true);
   (u?pwCheck(pw,u,k2):pwHash(pw,newSalt()).then(()=>false)).catch(()=>false).then(ok=>{busy(f,false);if(!ok){lockFail(lk);const w2=lockLeft(lk);return fErr(f,w2?`Слишком много попыток. Попробуйте через ${fmtWait(w2)}`:"Неверный телефон, e-mail или пароль");}lockClear(lk);u=USERS()[k2];accEnter(k2,u);toast("С возвращением, "+esc(u.data.user.name)+"!");});}
@@ -3114,7 +3192,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-actab],[da
  if(d.bknext!==undefined){const n=s.fmt==="home"?5:4;if(s.step<n-1){s.step++;reBk("fwd");}else bkDone();return;}});
 document.addEventListener("input",e=>{if(e.target.matches("[data-acpw],[data-acpw2]"))pwLive(e.target.form);const s=acc.sheet;if(!s)return;if(e.target.matches("[data-bkaddr]")){s.addr=e.target.value;document.querySelectorAll("[data-bka]").forEach(b=>b.classList.remove("on"));const nx=document.querySelector("[data-bknext]");if(nx)nx.disabled=s.addr.trim().length<6;}});
 document.addEventListener("change",e=>{if(e.target.matches("[data-acnotify]")&&UA){UA.user.notify[e.target.dataset.acnotify]=e.target.checked;accSave();toast(e.target.checked?"Уведомления включены":"Уведомления выключены");}
- if(e.target.matches("[data-bkbonus]")&&acc.sheet){acc.sheet.useBonus=e.target.checked;reBk();}});
+ if(e.target.matches("[data-bkbonus]")&&acc.sheet){acc.sheet.useBonus=e.target.checked;reBk();}
+ if(e.target.matches("[data-pvzcity]")&&acc.co&&e.type==="change"){}
+ if(e.target.matches("[data-acoffer]")&&acc.co){acc.co.offer=e.target.checked;accRender();}
+ if(e.target.matches("[data-bkoffer]")&&acc.sheet){acc.sheet.offer=e.target.checked;reBk();}
+ if(e.target.matches("[data-bkguard]")&&acc.sheet){acc.sheet.guardian=e.target.checked;reBk();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".ac-ov"))acClose();});
 
 accIcon();
@@ -3129,7 +3211,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-accq],[dat
  if(d.acadd){if(!state.cart.some(x=>x.slug===d.acadd))addToCart(d.acadd,1,t);else{acc.tab="cart";accRender();return;}setTimeout(acMain,reduce()?0:450);return;}
  if(d.acfavall){[...state.favs].forEach(sl=>{if(!state.cart.some(x=>x.slug===sl)&&PRODUCTS.some(p=>p.slug===sl))state.cart.push({slug:sl,name:PRODUCTS.find(p=>p.slug===sl).name,price:PRODUCTS.find(p=>p.slug===sl).price,q:1});});bumpCart();acc.tab="cart";accRender();toast("Избранное добавлено в корзину");return;}
  if(d.acclear!==undefined)return acConfirm("Очистить корзину?","Все товары будут удалены из корзины.","Очистить",()=>{state.cart=[];badge();acMain();});
- if(d.acship){acc.co.ship=d.acship;acMain();return;}
+ if(d.acship){if(acc.co.ship!==d.acship){acc.co.ship=d.acship;acc.co.q=null;}acMain();return;}
  if(d.acorder!==undefined){const c=acc.co,it=cartItems();if(!it.length)return;const f=t.closest(".ac-sumc");if(c.ship==="courier"&&!c.addr){const er=f.querySelector(".err");er.textContent="Добавьте адрес доставки";return;}
   const sum=it.reduce((a,x)=>a+x.p.price*x.q,0),ship=c.ship==="pickup"?0:(sum>=ACC_CFG.freeShip?0:ACC_CFG.ship),maxB=Math.min(UA.bonus,Math.floor(sum*ACC_CFG.bonusMax)),bon=c.bon?maxB:0;
   const id=String(Math.max(1043,...UA.orders.map(o=>+o.id||0))+1),o={id,at:Date.now(),items:it.map(x=>({slug:x.slug,q:x.q})),total:sum+ship-bon,ship:c.ship,addr:c.ship==="pickup"?`${SITE.street}, ${SITE.detail}`:c.addr,pay:c.pay,st:0,eta:Date.now()+(c.ship==="pickup"?3:26)*3600e3};
@@ -3221,7 +3303,7 @@ document.addEventListener("submit",e=>{if(!API_ON)return;const f=e.target.closes
 },true);
 
 /* ---- кнопки ---- */
-document.addEventListener("click",e=>{if(!API_ON)return;const t=e.target.closest("[data-acoauth],[data-aclogout],[data-acallout],[data-acdelacc],[data-aclink],[data-acpay],[data-acdef],[data-acdel],[data-accancel],[data-bknext],[data-bkpromoapply],[data-acorder],[data-acexport],[data-acforgot]");if(!t)return;const d=t.dataset,s=acc.sheet;
+document.addEventListener("click",e=>{if(!API_ON)return;const t=e.target.closest("[data-acoauth],[data-aclogout],[data-acallout],[data-acdelacc],[data-aclink],[data-acpay],[data-acdef],[data-acdel],[data-accancel],[data-bknext],[data-bkpromoapply],[data-acorder],[data-acexport],[data-acforgot],[data-acrequote],[data-pvzfind],[data-pvzsel],[data-pvzchange]");if(!t)return;const d=t.dataset,s=acc.sheet;
  const stop=()=>{e.preventDefault();e.stopImmediatePropagation();};
  if(d.acoauth){stop();const m=d.acmode==="reset"||t.closest(".ac-ov")?"reset":d.acmode==="signin"?"signin":"signup";srvOAuth(d.acoauth,m);return;}
  if(d.aclogout!==undefined){stop();api("logout",{}).catch(()=>{}).finally(()=>{UA=null;acc.welcome=false;acc.co=null;acc.sheet=null;acc.login={mode:"signin",step:"start"};accRender();accIcon();window.scrollTo({top:0});toast("Вы вышли из кабинета");});return;}
@@ -3235,32 +3317,47 @@ document.addEventListener("click",e=>{if(!API_ON)return;const t=e.target.closest
  if(d.accancel){stop();const b=UA.bookings.find(x=>x.id===d.accancel);return acConfirm("Отменить запись?",`${svcName(b.svc)} · ${fmtDate(b.date)}${b.time?", "+b.time:""}. Бесплатно отменить можно не позднее чем за ${3} часа до визита.${b.online?" Онлайн-оплата вернётся автоматически.":""}`,"Отменить запись",()=>api("booking_cancel",{id:+b.id}).then(j=>{pushNote("x","Запись отменена",`${svcName(b.svc)} · ${fmtDate(b.date)}`,"bookings");srvSet(j.data,true);toast(j.refund==="ok"?"Запись отменена, деньги вернутся на карту за 1–7 дней":j.refund==="fail"?"Запись отменена. Возврат оформит администратор":"Запись отменена");}).catch(er=>toast(esc(er.message))));}
  if(d.bknext!==undefined&&s){const n=s.fmt==="home"?5:4;if(s.step<n-1)return;stop();srvBkDone(t);return;}
  if(d.bkpromoapply!==undefined&&s){stop();const v=(document.querySelector("[data-bkpromo]").value||"").trim(),er=document.querySelector("[data-bkperr]");if(!v){s.promo="";s.promoInfo=null;reBk();return;}api("promo_check",{code:v}).then(j=>{s.promo=j.promo.c;s.promoInfo={t:j.promo.t,pct:j.promo.pct,sum:j.promo.sum};reBk();toast("Промокод применён");}).catch(x=>{er.textContent=x.message;});return;}
- if(d.acorder!==undefined){stop();const c=acc.co,it=cartItems();if(!it.length)return;const box=t.closest(".ac-sumc"),er=box.querySelector(".err");if(c.ship==="courier"&&!c.addr){er.textContent="Добавьте адрес доставки";return;}t.disabled=true;
-  api("order_create",{items:it.map(x=>({slug:x.slug,q:x.q})),ship:c.ship,addr:c.addr,pay:c.pay,use_bonus:!!c.bon}).then(j=>{if(j.pay_url){state.cart=[];badge();acc.co=null;UA=fromSrv(j.data);goPay(j.pay_url);return;}if(j.pay_error)setTimeout(()=>toast(esc(j.pay_error)),900);pushNote("box",`Заказ №${j.order.id} оформлен`,`На ${rub(j.order.total)}. Администратор подтвердит наличие и время ${c.ship==="pickup"?"выдачи":"доставки"}.`,"orders");state.cart=[];badge();acc.co=null;acc.tab="orders";srvSet(j.data,true);window.scrollTo({top:0,behavior:reduce()?"auto":"smooth"});toast(`Заказ №${j.order.id} оформлен!`);}).catch(x=>{t.disabled=false;er.textContent=x.message;});return;}
+ if(d.acrequote!==undefined){stop();if(acc.co)acc.co.q=null;accRender();return;}
+ if(d.pvzfind!==undefined){stop();const c=acc.co,inp=document.querySelector("[data-pvzcity]"),city=(inp&&inp.value||"").trim();if(city.length<2){c.pvz={city,err:"Введите город"};accRender();return;}
+  c.pvz={city,loading:true};accRender();api("pvz_list",{city}).then(j=>{c.pvz={city,list:j.points};accRender();}).catch(er=>{c.pvz={city,err:er.message};accRender();});return;}
+ if(d.pvzsel!==undefined){stop();const c=acc.co,p=c.pvz&&c.pvz.list&&c.pvz.list.find(x=>x.id===d.pvzsel);if(p){c.pvz.sel=p;c.q=null;accRender();}return;}
+ if(d.pvzchange!==undefined){stop();const c=acc.co;if(c.pvz){c.pvz.sel=null;c.q=null;}accRender();return;}
+ if(d.acorder!==undefined){stop();const c=acc.co,it=cartItems();if(!it.length)return;const box=t.closest(".ac-sumc"),er=box.querySelector(".err");if(c.ship==="ya_pvz"&&!(c.pvz&&c.pvz.sel)){er.textContent="Выберите пункт выдачи";return;}if(c.ship!=="pickup"&&c.ship!=="ya_pvz"&&!c.addr){er.textContent="Добавьте адрес доставки";return;}
+  const yd=c.ship.startsWith("ya_");if(yd&&!(c.q&&c.q.id)){er.textContent="Дождитесь расчёта стоимости доставки";return;}t.disabled=true;
+  api("order_create",{items:it.map(x=>({slug:x.slug,q:x.q})),ship:c.ship,addr:c.ship==="ya_pvz"?"pvz:"+c.pvz.sel.id:yd||c.ship==="courier"?c.addr:"",pay:API_ON&&SITE_FEAT.prepay?"online":c.pay,use_bonus:!!c.bon,quote:yd?c.q.id:undefined,offer:!!c.offer}).then(j=>{if(j.pay_url){state.cart=[];badge();acc.co=null;UA=fromSrv(j.data);goPay(j.pay_url);return;}if(j.pay_error)setTimeout(()=>toast(esc(j.pay_error)),900);pushNote("box",`Заказ №${j.order.id} оформлен`,`На ${rub(j.order.total)}. Администратор подтвердит наличие и время ${c.ship==="pickup"?"выдачи":"доставки"}.`,"orders");state.cart=[];badge();acc.co=null;acc.tab="orders";srvSet(j.data,true);window.scrollTo({top:0,behavior:reduce()?"auto":"smooth"});toast(`Заказ №${j.order.id} оформлен!`);}).catch(x=>{t.disabled=false;if(x.j&&x.j.requote){c.q=null;accRender();toast("Стоимость доставки обновилась — проверьте сумму");return;}if(x.j&&x.j.prepay_off&&SITE_FEAT.prepay){const u=UA.user||{};t.disabled=true;api("lead_create",{kind:"order",consent:true,page:"/account",data:{name:u.name||"",phone:u.phone||"",items:it.map(y=>({slug:y.slug,q:y.q})),comment:"Получение: "+({pickup:"самовывоз",courier:"курьер студии",ya_express:"курьер сегодня",ya_day:"курьер в другой день",ya_pvz:"пункт выдачи"}[c.ship]||c.ship)+(c.ship==="ya_pvz"&&c.pvz&&c.pvz.sel?" — "+c.pvz.sel.addr:c.addr&&c.ship!=="pickup"?" — "+c.addr:"")+". Ждёт ссылку на оплату"}}).then(()=>{er.innerHTML="";acModal(`<div class="ac-done">${CHECK}<h2 class="serif ac-sht">Заявка на заказ отправлена</h2><p class="sm muted mt2">Онлайн-оплата пока подключается. Администратор свяжется с вами и пришлёт ссылку на оплату — по оферте заказ собирается после полной предоплаты.</p></div>`);}).catch(y=>{t.disabled=false;er.textContent=y.message;});return;}er.innerHTML=esc(x.message)+(x.j&&x.j.need_email?` <button class="ac-lnk" data-actab="profile">Открыть профиль</button>`:"");});return;}
  if(d.acexport!==undefined){stop();location.href=CONFIG.api+"?a=export";return;}
  if(d.acforgot!==undefined){stop();acModal(`<h2 class="serif ac-sht">Восстановить пароль</h2><p class="sm muted mt2">Подтвердите, что это вы, через сервис, с которым регистрировались, — и задайте новый пароль.</p>${provBtns("reset","Через")}<div class="ac-or"><span>или по e-mail</span></div><form class="ac-form mt2" data-srvforgot novalidate><label><span class="flabel">E-mail из профиля</span><input class="field" name="email" type="email" autocomplete="email" required placeholder="name@mail.ru"></label><p class="err" role="alert"></p><button class="btn btn-d ac-wide mt2">Прислать ссылку</button></form><p class="xs muted mt3">Не получается? Позвоните в студию: <a class="link" href="${SITE.tel}">${SITE.phone}</a></p>`,"ac-small");return;}
 },true);
 document.addEventListener("change",e=>{if(!API_ON||!e.target.matches("[data-acnotify]")||!UA)return;e.stopImmediatePropagation();const k=e.target.dataset.acnotify,v=e.target.checked;api("profile",{notify:{[k]:v}}).then(j=>{UA.user.notify=fromSrv(j.data).user.notify;toast(v?"Уведомления включены":"Уведомления выключены");}).catch(er=>{e.target.checked=!v;toast(esc(er.message));});},true);
 
 /* онлайн-оплата: переход на защищённую страницу ЮKassa и проверка результата по возвращении */
-function goPay(url){if(!/^https:\/\//.test(url)&&!/[?&]a=pay_mock&/.test(url)){toast("Не удалось открыть оплату");return;}
- const o=document.createElement("div");o.className="pay-go";o.setAttribute("role","status");o.innerHTML=`<div class="pay-go-c">${ic("lock",28)}<p class="serif">Переходим к оплате</p><span class="sm">Защищённая страница ЮKassa · СБП, карта, SberPay</span><i></i></div>`;document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
+function bkLeadFallback(s){const u=UA.user||{};return api("lead_create",{kind:"booking",consent:true,page:"/account",data:{name:u.name||"",phone:u.phone||"",service:s.svc,date:s.date,window:s.time,comment:(s.fmt==="home"?"Выезд: "+s.addr+". ":"")+"Запись из кабинета, ждёт ссылку на оплату"}});}
+function legalChecks(s,child){if(!API_ON)return "";return `<div class="offer-box mt3">${child?`<label class="row xs offer-ok"><input type="checkbox" data-bkguard ${s.guardian?"checked":""}> <span>Я — законный представитель ребёнка (родитель или опекун) и заключаю договор в его интересах</span></label>`:""}
+ <label class="row xs offer-ok"><input type="checkbox" data-bkoffer ${s.offer?"checked":""}> <span>${OFFER_LABEL}</span></label>${SITE_FEAT.prepay?`<p class="xs muted">Оплата — 100% онлайн. Неоплаченная запись снимается через ${SITE_FEAT.prepayMin} мин.</p>`:""}</div>`;}
+function goPay(url){if(!/^https:\/\//.test(url)&&!/[?&]a=p(ay|d)_mock&/.test(url)){toast("Не удалось открыть оплату");return;}
+ const o=document.createElement("div");o.className="pay-go";o.setAttribute("role","status");o.innerHTML=`<div class="pay-go-c">${ic("lock",28)}<p class="serif">Переходим к оплате</p><span class="sm">${SITE_FEAT.payName==="Продамус"?"Защищённая страница Продамуса · карта, СБП, рассрочка":"Защищённая страница ЮKassa · СБП, карта, SberPay"}</span><i></i></div>`;document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
  setTimeout(()=>{location.href=url;},650);}
 function payStart(kind,id,btn){if(btn){btn.disabled=true;btn.classList.add("loading");}
  api("pay_start",{kind,id:+id}).then(j=>goPay(j.url)).catch(er=>{if(btn){btn.disabled=false;btn.classList.remove("loading");}toast(esc(er.message));});}
-const PAY_TXT={succeeded:["Оплата прошла","Спасибо! Деньги получены, чек придёт на e-mail или в SMS.","ok"],pending:["Проверяем оплату","Банк ещё подтверждает платёж. Обычно это занимает несколько секунд.","wait"],canceled:["Оплата не завершена","Деньги не списаны. Можно попробовать ещё раз или оплатить при визите.","x"]};
-async function payReturn(pid){let j=null;for(let i=0;i<5;i++){try{j=await api("pay_status",{pid:+pid});}catch(e){toast(esc(e.message));return;}if(j.pay.status!=="pending")break;await new Promise(r=>setTimeout(r,2500));}
+const PAY_TXT={succeeded:["Оплата прошла","Спасибо! Деньги получены, чек придёт на e-mail или в SMS.","ok"],pending:["Проверяем оплату","Платёжная система ещё подтверждает платёж — статус обновится сам. Если вы закрыли страницу оплаты, не заплатив, нажмите «Оплатить».","wait"],canceled:["Оплата не завершена","Деньги не списаны. Можно попробовать ещё раз или оплатить при визите.","x"]};
+async function payReturn(pid){let j=null;for(let i=0;i<8;i++){try{j=await api("pay_status",{pid:+pid});}catch(e){toast(esc(e.message));return;}if(j.pay.status!=="pending")break;await new Promise(r=>setTimeout(r,2500));}
  srvSet(j.data,"none");const p=j.pay,t=PAY_TXT[p.status]||PAY_TXT.pending,what=p.kind==="booking"?"Запись №"+esc(p.ref):"Заказ №"+esc(p.ref);
  acc.tab=p.kind==="booking"?"bookings":"orders";accRender();
- const w=acModal(`<div class="pay-res pay-${t[2]}"><span class="pay-res-ic">${t[2]==="ok"?CHECK:t[2]==="x"?ic("x",30):ic("clock",30)}</span><h2 class="serif ac-sht">${t[0]}</h2><p class="serif pay-sum">${rub(p.amount)}</p><p class="sm muted">${what} · ${t[1]}</p><div class="row mt3" style="gap:.6rem;justify-content:center">${p.status==="canceled"?`<button class="btn btn-d" data-acpaynow="${p.kind}:${esc(p.ref)}">Оплатить ещё раз</button>`:""}<button class="btn ${p.status==="canceled"?"btn-o":"btn-d"}" data-acclose>Готово</button></div></div>`);
+ const w=acModal(`<div class="pay-res pay-${t[2]}"><span class="pay-res-ic">${t[2]==="ok"?CHECK:t[2]==="x"?ic("x",30):ic("clock",30)}</span><h2 class="serif ac-sht">${t[0]}</h2><p class="serif pay-sum">${rub(p.amount)}</p><p class="sm muted">${what} · ${t[1]}</p><div class="row mt3" style="gap:.6rem;justify-content:center">${p.status==="canceled"||p.status==="pending"?`<button class="btn btn-d" data-acpaynow="${p.kind}:${esc(p.ref)}">${p.status==="pending"?"Оплатить":"Оплатить ещё раз"}</button>`:""}<button class="btn ${p.status==="canceled"||p.status==="pending"?"btn-o":"btn-d"}" data-acclose>Готово</button></div></div>`);
  if(p.status==="succeeded")pushNote("bonus","Оплата прошла",`${what} — ${rub(p.amount)}`,acc.tab);}
+document.addEventListener("input",e=>{if(e.target.matches("[data-pvzfilter]")&&acc.co&&acc.co.pvz){acc.co.pvz.f=e.target.value;const pos=e.target.selectionStart;accRender();const n=document.querySelector("[data-pvzfilter]");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(x){}}}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-pvzcity]")){e.preventDefault();document.querySelector("[data-pvzfind]")?.click();}});
+document.addEventListener("click",e=>{const r=e.target.closest(".reg-need a[href$=\"/account\"]");if(r){try{sessionStorage.setItem("sz-after","cart");}catch(x){}}},true);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-acpaynow]");if(!t||!API_ON)return;e.preventDefault();e.stopImmediatePropagation();const [k,id]=t.dataset.acpaynow.split(":");payStart(k==="order"?"order":"booking",id,t);},true);
 /* запись — создаётся на сервере, он же проверяет время, цену, скидку и бонусы */
 function srvBkDone(btn){const s=acc.sheet;btn.disabled=true;btn.classList.add("loading");
- const req=s.move?api("booking_move",{id:+s.move,date:s.date,time:s.time}):api("booking_create",{svc:s.svc,fmt:s.fmt,date:s.date,time:s.time,addr:s.fmt==="home"?s.addr:"",pay:s.pay,promo:s.promo||"",use_bonus:!!s.useBonus});
+ const req=s.move?api("booking_move",{id:+s.move,date:s.date,time:s.time}):api("booking_create",{svc:s.svc,fmt:s.fmt,date:s.date,time:s.time,addr:s.fmt==="home"?s.addr:"",pay:s.pay,promo:s.promo||"",use_bonus:!!s.useBonus,offer:!!s.offer,guardian:!!s.guardian});
  req.then(j=>{const b=j.booking;if(j.pay_url){UA=fromSrv(j.data);goPay(j.pay_url);return;}pushNote("bookings",s.move?"Запрос на перенос отправлен":"Запись создана",`${svcName(s.svc)} · ${fmtDate(s.date)}, ${s.time}. Администратор подтвердит и пришлёт SMS.`,"bookings");UA=fromSrv(j.data);accSave();
   const sc=document.querySelector(".ac-ov .ac-sc");if(sc)sc.innerHTML=`<div class="ac-done">${CHECK}<h2 class="serif ac-sht">${s.move?"Запрос на перенос отправлен":"Запись создана"}</h2><p class="sm muted mt2">${svcName(s.svc)} · ${fmtDate(s.date)}, ${s.time}${b?`<br>К оплате: <b>${rub(b.total)}</b>`:""}<br>Статус «Ожидает подтверждения» — администратор подтвердит время и пришлёт SMS.${j.pay_error?`<br><span class="ac-warn">${esc(j.pay_error)} Оплатить можно позже в разделе «Записи».</span>`:""}</p><button class="btn btn-d mt3" data-acclose data-acgo="bookings">К моим записям</button></div>`;})
- .catch(er=>{btn.disabled=false;btn.classList.remove("loading");const p=document.querySelector("[data-bkperr]")||document.querySelector(".ac-ov .ac-sbody");if(er.status===409&&/время/.test(er.message)){s.step=2;s.time="";reBk("back");setTimeout(()=>toast(esc(er.message)),50);return;}if(p&&p.matches("[data-bkperr]"))p.textContent=er.message;else toast(esc(er.message));});}
+ .catch(er=>{btn.disabled=false;btn.classList.remove("loading");const p=document.querySelector("[data-bkperr]")||document.querySelector(".ac-ov .ac-sbody");if(er.status===409&&/время/.test(er.message)){s.step=2;s.time="";reBk("back");setTimeout(()=>toast(esc(er.message)),50);return;}
+ if(er.j&&er.j.prepay_off&&SITE_FEAT.prepay&&!s.move){btn.disabled=true;btn.classList.add("loading");bkLeadFallback(s).then(()=>{const sc=document.querySelector(".ac-ov .ac-sc");if(sc)sc.innerHTML=`<div class="ac-done">${CHECK}<h2 class="serif ac-sht">Заявка отправлена</h2><p class="sm muted mt2">${svcName(s.svc)} · ${fmtDate(s.date)}, ${s.time}<br>Онлайн-оплата пока подключается. Администратор свяжется с вами, подтвердит время и пришлёт ссылку на оплату — по оферте запись действует после полной предоплаты.</p><button class="btn btn-d mt3" data-acclose>Готово</button></div>`;}).catch(x=>{btn.disabled=false;btn.classList.remove("loading");toast(esc(x.message));});return;}
+ if(er.j&&er.j.need_email){const q=document.querySelector("[data-bkperr]");if(q)q.innerHTML=`${esc(er.message)} <a href="#" data-acgo="profile" class="ac-lnk">Открыть профиль</a>`;else toast(esc(er.message));return;}
+ if(p&&p.matches("[data-bkperr]"))p.textContent=er.message;else toast(esc(er.message));});}
 /* ссылка из письма открыта в уже открытой вкладке */
 /* значок в шапке: проверяем вход один раз при открытии сайта */
 if(API_ON)api("me").then(j=>{if(typeof j.csrf!=="string"){API_ON=false;ACC_CFG.demo=true;return;}const a=document.querySelector('header a[href$="/account"].icon');if(a&&j.user){a.classList.add("ac-on");a.setAttribute("aria-label","Личный кабинет: "+j.user.name);}}).catch(()=>{});
@@ -3628,7 +3725,7 @@ const lsDate=()=>{const d=new Date(SITE_LEARN.date+"T00:00:00+03:00");return isN
 const lsLabel=()=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Moscow"}).format(lsDate());
 function trainSoon(){const lock='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
  return `<section class="dark ls-hero"><div class="glow" style="right:-12%;top:-25%;width:760px;height:760px;background:rgba(168,121,72,.24)"></div><div class="glow" style="left:-20%;bottom:-40%;width:620px;height:620px;background:rgba(214,177,124,.12)"></div><svg class="ls-emb" viewBox="0 0 1000 964" aria-hidden="true"><use href="#sz-emblem"/></svg>
- <div class="wrap ls-in">${CR([["Обучение"]])}<p class="ls-pill"><i></i>Курсы в разработке</p>
+ <div class="wrap ls-in">${CR([["Стать мастером"]])}<p class="ls-pill"><i></i>Курсы в разработке</p>
   ${H("Скоро здесь откроется обучение","h1","h1 ls-h")}
   <p class="lead ls-lead">${esc(SITE_LEARN.text)||"Мы готовим авторский курс по моментальному загару: от подбора лосьона под тип кожи до работы с установкой и клиентами. Запуск — до "+lsLabel()}</p>
   <div class="ls-cd" data-lscd aria-label="До запуска курса">${[["d","дней"],["h","часов"],["m","минут"],["s","секунд"]].map(([k,n],i)=>`<div class="ls-t" style="--i:${i}"><b data-lsk="${k}">00</b><span>${n}</span></div>`).join("")}</div>
@@ -3648,16 +3745,293 @@ setInterval(()=>{const el=document.querySelector("[data-lscd]");if(!el)return;le
  el.querySelectorAll("[data-lsk]").forEach(b=>{const t=String(v[b.dataset.lsk]).padStart(2,"0");if(b.textContent!==t){b.textContent=t;b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick");}});},1000);
 
 applySiteLate();
+/* =====================================================================
+   ПРАВОВЫЕ ДОКУМЕНТЫ: публичная оферта и политика конфиденциальности — текст юриста ИП Баранова К.В.
+   без изменений; согласие на обработку ПДн — отдельный документ (ст. 9 152-ФЗ). Версии документов
+   (LEGAL_VER) сохраняются на сервере вместе с каждым согласием и акцептом оферты.
+   ===================================================================== */
+const LEGAL_VER={oferta:"2026-12",privacy:"2026-12",consent:"2026-12"};
+const LEGAL={
+ oferta:{t:"Публичная оферта",sub:"о возмездном оказании бьюти-услуг, информационно-образовательных услуг, о продаже бьюти-товаров",h:`<p>г. Санкт - Петербург <span class="lg-blank">«___» _____________</span>2026 г.</p>
+<p>Индивидуальный предприниматель Баранова Ксения Владиславовна ИНН 410601026787, ОГРНИП 319784700269691 (далее – ИП Баранова К.В.), именуемая в дальнейшем Исполнитель (Продавец), размещает публичную оферту о возмездном оказании бьюти-услуг, информационно-образовательных услуг, о продаже бьюти-товаров на изложенных далее по тексту условиях с любым заинтересованным в получении указанных услуг и приобретении товаров физическим лицом (Заказчик, Покупатель).</p>
+<p>В соответствии с пунктом 2 статьи 437 Гражданского кодекса Российской Федерации (далее – ГК РФ) в случае принятия изложенных ниже условий и совершения акцепта лицо, производящее акцепт оферты, становится Заказчиком (Покупателем). В соответствии с пунктом 3 статьи 438 ГК РФ акцепт оферты равносилен заключению договора на условиях, изложенных в оферте.</p>
+<p>Договор признается заключенным в момент получения лицом, направившим оферту, ее акцепта. Акцептом для настоящей оферты является осуществление совокупности следующих действий:</p>
+<ul>
+<li>ознакомление Заказчика (Покупателя) с условиями оферты;</li>
+<li>полное перечисление Заказчиком (Покупателем) денежных средств по оплате бьюти-услуг, информационно-образовательных услуг, бьюти-товаров на банковский расчётный счёт Исполнителя (Продавца).</li>
+</ul>
+<p>Договор в пользу несовершеннолетних заключается их законными представителями – родителями, опекунами.</p>
+<p>Настоящая оферта постоянно размещена в информационно-коммуникационной сети «Интернет» (далее – сеть «Интернет») по сетевому адресу https://smartzagar.com.</p>
+<p>Заказчик (Покупатель) обязан полностью ознакомиться с настоящей офертой до внесения оплаты.</p>
+<p>Все заявления, уведомления, претензии и иные сообщения по настоящей оферте могут быть направлены Заказчиком (Покупателем) Исполнителю (Продавцу) на адрес электронной почты: smartzagar@gmail.com.</p>
+<p>В настоящей оферте используются следующие термины и определения:</p>
+<ul>
+<li><strong>Бьюти-услуги -</strong> услуги, направленные на совершенствование внешности человека, уход за телом, кожей. </li>
+<li><strong>Информационно</strong>-<strong>образовательные услуги –</strong> деятельность по предоставлению информации, знаний и отработке навыков в целях формирования компетенций мастера бьюти-сферы.</li>
+<li><strong>Бьюти-товары (товар) -</strong> парфюмерно-косметическая продукция, предназначенная для ухода за внешностью, телом, кожей, поддержания гигиены и личной эстетики. </li>
+<li><strong>Аудиовизуальное произведение</strong> - произведение, состоящее из зафиксированной серии связанных между собой изображений (с сопровождением или без сопровождения звуком) и предназначенное для зрительного и слухового (в случае сопровождения звуком) восприятия с помощью соответствующих технических устройств. </li>
+<li><strong>Учебные материалы</strong> – аудиовизуальные произведения (видеозаписи), предназначенные для передачи Заказчику информации и знаний по формированию компетенций мастера бьюти-сферы.</li>
+<li><strong>Сайт</strong> – сайт «Моментальный экозагар», расположенный на доменном имени smartzagar.com, используемый для предоставления бьюти-услуг, информационно-образовательных услуг и купли-продажи бьюти-товаров.</li>
+<li><strong>Персональные данные</strong> - любая информация, относящаяся к прямо или косвенно определенному или определяемому физическому лицу (субъекту персональных данных).</li>
+<li><strong>Обработка персональных данных</strong> - любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.</li>
+</ul>
+<h2>1. Основные положения</h2>
+<p>1.1. Исполнитель оказывает следующие услуги:</p>
+<p>1.1.1. Бьюти-услуги указаны на сайте в разделе «УСЛУГИ».</p>
+<p>Исполнитель гарантирует, что он и привлекаемые им для оказания бьюти-услуг третьи лица обладают достаточным уровнем знаний, навыков и практической подготовки, необходимых для оказания данных услуг.</p>
+<p>1.1.2. Информационно-образовательные услуги указаны на сайте в разделе «СТАТЬ МАСТЕРОМ».</p>
+<p>1.2. Продавец осуществляет продажу товаров в ассортименте, указанном на сайте.</p>
+<p>1.3. С момента оплаты Заказчиком услуг, а Покупателем товаров по цене, указанной на сайте, настоящая оферта признается акцептованной.</p>
+<p>1.4. Оплата Заказчиком услуг означает его согласие с условиями настоящей оферты. День оплаты услуг является датой заключения договора возмездного оказания информационно-образовательных услуг между Исполнителем и Заказчиком.</p>
+<p>1.5. Оплата Покупателем товаров означает его согласие с условиями настоящей оферты. День оплаты товаров является датой заключения договора купли-продажи между Продавцом и Покупателем.</p>
+<p>1.6. Исполнитель (Продавец) вправе в одностороннем порядке без уведомления Заказчика (Покупателя) внести изменения в настоящую оферту, которые вступают в силу с момента опубликования новой оферты.</p>
+<h2>2. Регистрация, конфиденциальность и защита персональной информации</h2>
+<p>2.1. Регистрация Заказчика на сайте является обязательной для оказания Исполнителем информационно-образовательных услуг и оформления заказа на покупку товара.</p>
+<p>2.2. Регистрация на сайте осуществляется Заказчиком самостоятельно путем ввода информации и выполнения действий, предусмотренных сайтом.</p>
+<p>2.3. Обработка Исполнителем (Продавцом) персональных данных Заказчика (Покупателя) осуществляется в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и политикой конфиденциальности персональных данных ИП Баранова К.В., размещенной на сайте.</p>
+<p>2.4. Исполнитель обязуется не разглашать полученную от Заказчика (Покупателя) информацию.</p>
+<p>2.5. Исполнитель не несет ответственности за правильность предоставляемой Заказчиком (Покупателем) информации.</p>
+<h2>3. Порядок оказания бьюти-услуг</h2>
+<p>3.1. Бьюти-услуги оказываются Исполнителем лично или третьими лицами, привлеченными Исполнителем, обладающими необходимыми компетенциями по оказанию данных услуг.</p>
+<p>3.2. Бьюти-услуги оказываются по адресу: г. Санкт-Петербург, ул. Гатчинская д. 28, вход № 4, офис № 5 либо, по заявке Заказчика, по указанному им адресу.</p>
+<p>3.3. Исполнитель оказывает бьюти в соответствии с требованиями разделов 5,6,7 Национального стандарта РФ ГОСТ Р 51142-2019 «Услуги бытовые. Услуги парикмахерских и салонов красоты. Общие требования», утвержденного и введенного в действие приказом Федерального агентства по техническому регулированию и метрологии от 27.03.2019 № 105-ст.</p>
+<p>3.4. При оказании бьюти-услуг Исполнитель обеспечивает безопасные условия для жизни и здоровья Заказчика с соблюдением правил и требований, установленных нормативными правовыми актами Российской Федерации и нормативными документами федеральных и региональных органов исполнительной власти.</p>
+<p>3.5. Исполнитель оказывает бьюти-услуги по предварительной записи Заказчика на сайте в разделе «Записаться» в соответствии с режимом работы Исполнителя, указанным на сайте в разделе «КОНТАКТЫ».</p>
+<p>3.6. В случае аннуляции оплаченного заказа на оказание бьюти-услуг стоимость аннулированного заказа возвращается Исполнителем с помощью доступной онлайн формы безналичной оплаты на банковский расчетный счет Заказчика.</p>
+<p>3.7. Исполнитель оказывает бьюти-услуги с использованием собственных инструментов, средств и материалов.</p>
+<p>3.8. Бьюти-услуга считается оказанной с момента её фактического выполнения и принятия Заказчиком.</p>
+<p>3.9. Заказчик соглашается, что принятие им бьюти-услуг Исполнителя осуществляется без составления акта сдачи-приёма данных услуг.</p>
+<h2>4. Порядок оказания информационно-образовательных услуг</h2>
+<p>4.1. Информационно-образовательные услуги оказываются Исполнителем лично или третьими лицами, привлеченными Исполнителем и обладающими необходимыми компетенциями по оказанию данных услуг.</p>
+<p>4.2. Информационно-образовательные услуги оказываются Исполнителем в формах предоставления доступа к учебным материалам сайта и проведения занятий с наставником.</p>
+<p>4.2.1. Информационно-образовательные услуги в форме доступа к учебным материалам оказываются удаленно по сети «Интернет».</p>
+<p>4.2.2. Информационно-образовательные услуги в форме занятий с наставником оказываются в студии по адресу г. Санкт-Петербург, ул. Гатчинская д. 28, вход № 4, офис № 5 либо удаленно по сети «Интернет» с использованием технических средств видеосвязи.</p>
+<p>4.3. Доступ к учебным материалам и занятиям с наставником предоставляется Заказчику после регистрации на сайте в разделе «СТАТЬ МАСТЕРОМ».</p>
+<p>4.4. Доступ к учебным материалам предоставляется Заказчику в течение 1 (одного) дня по ссылке, направляемой на адрес электронной почты, указанный Заказчиком при регистрации на сайте.</p>
+<p>4.5. В случае неполучения Заказчиком доступа к учебным материалам в срок, установленный пунктом 4.4. настоящей оферты, ему необходимо обратиться к Исполнителю по номеру телефона или адресу электронной почты, указанным на сайте в разделе «КОНТАКТЫ».</p>
+<p>4.6. Информационно-образовательная услуга в форме предоставления доступа к учебным материалам считается оказанной в момент предоставления Заказчику доступа к учебным материалам.</p>
+<p>4.7. Информационно-образовательная услуга в форме занятия с наставником считается оказанной в момент фактического завершения занятия.</p>
+<p>4.8. Заказчик соглашается, что принятие им информационно-образовательных услуг осуществляется без составления акта сдачи-приёма услуг.</p>
+<h2>5. Порядок совершения покупки и доставки товара</h2>
+<p>5.1. Покупатель оформляет заказ на покупку товара в разделе «КУПИТЬ ТОВАРЫ ДЛЯ АВТОЗАГАРА», в котором размещена полная и достоверная информация, характеризующая товар.</p>
+<p>5.2. Оформление заказа на покупку товара на сайте осуществляется путем ввода информации и выполнения действий, предусмотренных разделом «КУПИТЬ ТОВАРЫ ДЛЯ АВТОЗАГАРА».</p>
+<p>5.3. После получения Продавцом сообщения Покупателя о заказе товара на сайте Продавец направляет Покупателю подтверждение заключения с ним договора розничной купли-продажи на условиях настоящей оферты. Данное подтверждение направляется на адрес электронной почты, указанный Покупателем при регистрации на сайте, и содержит номер заказа и/или иную информацию, позволяющую идентифицировать заказанный товар.</p>
+<p>5.4. В случае аннуляции оплаченного заказа стоимость аннулированного товара возвращается Продавцом с помощью доступной онлайн формы безналичной оплаты на банковский расчетный счет Покупателя.</p>
+<p>5.5. Ответственность за предоставление неверных сведений, повлекшее за собой невозможность надлежащего исполнения Продавцом своих обязательств перед Покупателем, лежит на Покупателе.</p>
+<p>5.6. Товары, предлагаемые Покупателю в рамках настоящей оферты, согласно пункта 3 Перечня, утвержденного Постановлением Правительства РФ от 31.12.2020 № 2463, относятся к категории парфюмерно-косметических и не подлежат обмену и возврату.</p>
+<p>5.7. Доставка товара оплачивается Покупателем и осуществляется службой доставки по городу Санкт-Петербургу, транспортной компанией по остальной территории Российской Федерации.</p>
+<p>5.8. Товар передается Покупателю, а при отсутствии Покупателя - любому лицу, предъявившему информацию о номере заказа.</p>
+<p>5.9. Местом передачи товара является:</p>
+<ul>
+<li>адрес, указанный Покупателем, в случае доставки товара по городу Санкт-Петербургу;</li>
+<li>пункт выдачи транспортной компании в случае доставки товара по территории Российской Федерации.</li>
+</ul>
+<p>5.10. Обязанность продавца по доставке товара считается исполненной:</p>
+<ul>
+<li>при доставке товара по городу Санкт-Петербургу в момент вручения товара покупателю или указанному им лицу;</li>
+<li>при доставке товара по территории Российской Федерации в момент сдачи товара транспортной компании.</li>
+</ul>
+<h2>6. Цена услуг, товара и порядок оплаты</h2>
+<p>6.1. Цена предоставляемых услуг и реализуемого товара указывается Исполнителем (Продавцом) в российских рублях и размещается на сайте в разделе «Магазин товаров для загара».</p>
+<p>6.2. Цена услуг и товара может быть изменена Исполнителем (Продавцом) в одностороннем порядке. При этом Исполнитель (Продавец) не вправе изменять цену на заказанные услуги и товар.</p>
+<p>6.3. Исполнитель (Продавец) вправе устанавливать скидки и систему бонусов на услуги и товар. Информация о скидках и бонусах размещается на сайте. Скидки могут быть изменены Продавцом в одностороннем порядке.</p>
+<p>6.4. Оплата услуг (товара) осуществляется путем перечисления Заказчиком (Покупателем) денежных средств в российских рублях с помощью доступной онлайн формы безналичной оплаты на банковский расчетный счет Исполнителя (Продавца).</p>
+<p>6.5. Обязательство Заказчика (Покупателя) по оплате услуг (товаров) считается исполненным с момента поступления денежных средств на банковский расчетный счет Исполнителя (Продавца).</p>
+<h2>7. Ответственность</h2>
+<p>7.1. За неисполнение или ненадлежащее исполнение обязательств по договору, заключенному в рамках настоящей оферты, Исполнитель (Продавец) и Заказчик (Покупатель) (далее по тексту – Стороны, а по отдельности - Сторона) несут ответственность в соответствии с действующим законодательством Российской Федерации.</p>
+<p>7.2.Стороны освобождаются от ответственности за неисполнение обязательств по договору, заключенному в рамках настоящей оферты, если данное неисполнение возникло при наступлении обстоятельств непреодолимой силы, а именно: наводнение; ураганы; землетрясение и другие стихийные бедствия природного характера; война и военные действия любого характера; блокады; пожары; террористические акты; массовые беспорядки; забастовки; действия властей; компьютерные атаки, приводящие к нарушению работоспособности сети «Интернет», используемой Исполнителем (Продавцом) и Заказчиком (Покупателем); отсутствие интернет-соединения по вине провайдера; иное внешнее воздействие на инфраструктуру интернет-соединения, не зависящее от воли Заказчика (Покупателя) или Исполнителя (Продавца).</p>
+<p>7.3. Отсутствие интернет-соединения, возникшее по причине неоплаты услуг провайдера одной из Сторон, не является обстоятельством непреодолимой силы.</p>
+<p>7.4. Сторона, подвергшаяся воздействию обстоятельств непреодолимой силы, обязана в разумные сроки предупредить о них другую Сторону.</p>
+<p>7.5. Сторона должна приступить к исполнению своих обязательств по договору, заключенному в рамках настоящей оферты в случае, если обстоятельства непреодолимой силы прекратили своё действие и надлежащее исполнение обязательств по договору стало возможным.</p>
+<h2>8. Авторские права Исполнителя</h2>
+<p>8.1. Все аудиовизуальные произведения, размещенные Исполнителем на сайте, являются результатами интеллектуальной деятельности и объектами авторского права Исполнителя, подлежащие защите в соответствии с законодательством Российской Федерации.</p>
+<p>8.2. Заказчику запрещается:</p>
+<ul>
+<li>использовать учебные материалы иначе, чем в целях собственного обучения;</li>
+</ul>
+<ul>
+<li>передавать учебные материалы третьим лицам;</li>
+<li>размещать учебные материалы в открытом доступе на других сайтах и информационных ресурсах сети «Интернет»;</li>
+<li>использовать учебные материалы для создания собственных информационных и образовательных продуктов, а также каким-либо иным образом, кроме как для личного пользования.</li>
+</ul>
+<p>8.3. В случае нарушения Заказчиком запретов, установленных пунктом 8.2. настоящей оферты, Исполнитель вправе требовать от Заказчика:</p>
+<ul>
+<li>возмещения убытков в соответствии с подпунктом 3 пункта 1 статьи 1252 ГК РФ;</li>
+<li>выплаты компенсации вместо возмещения убытков в соответствии со статьей 1301 ГК РФ.</li>
+</ul>
+<h2>9. Порядок рассмотрения споров и претензий</h2>
+<p>9.1. Претензии Заказчика (Покупателя) принимаются Исполнителем (Продавцом) к рассмотрению по электронной почте на адрес smartzagar@gmail.com или почтой на адрес 197350, Россия, г. Санкт-Петербург, пр-кт Шуваловский, д. 37, корп. 1, кв. 1069 в течение 3 (трех) дней с момента возникновения спорной ситуации.</p>
+<p>9.2. Споры и разногласия, которые могут возникнуть при исполнении настоящей оферты, будут по возможности разрешаться путем переговоров между Заказчиком (Покупателем) и Исполнителем (Продавцом).</p>
+<p>9.3. В случае недостижения соглашения, споры разрешаются в судебном порядке в соответствии с действующим законодательством Российской Федерации.</p>
+<h2>10. Срок действия публичной оферты</h2>
+<p>Настоящая оферта вступает в силу с момента ее акцепта Заказчиком (Покупателем) и действует до момента отзыва акцепта публичной оферты или до момента ее фактического исполнения, в зависимости от того, что наступит раньше.</p>
+<h2>11. Дополнительные условия</h2>
+<p>Исполнитель (Продавец) имеет право периодически проводить необходимые профилактические и иные работы, при этом сайт может временно быть частично или полностью недоступен.</p>`},
+ privacy:{t:"Политика конфиденциальности",sub:"персональных данных посетителей сайта в информационно-телекоммуникационной сети «Интернет»",h:`<h2>1. Общие положения</h2>
+<p>1.1. Настоящая политика конфиденциальности разработана в соответствии с положениями Конституции Российской Федерации (далее – РФ), Федерального закона от 27.07.2006 № 149-ФЗ «Об информации, информационных технологиях и о защите информации», Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» (далее - Закон о персональных данных) и иными нормативными правовыми актами в области защиты и обработки персональных данных, действующими на территории РФ.</p>
+<p>1.2. В настоящей политике конфиденциальности используются следующие понятия:</p>
+<p><strong>- сайт</strong> – «Моментальный загар», расположенный на доменном имени SMARTZAGAR.COM, используемый для предоставления бьюти-услуг и торговли бьюти-товарами;</p>
+<p><strong>-бьюти-услуги</strong> — это услуги, направленные на совершенствование внешности человека, уход за телом, кожей, волосами и ногтями;</p>
+<p><strong>- администрация сайта</strong> – индивидуальный предприниматель Баранова Ксения Владиславовна (далее – ИП Баранова К.В.) ИНН 410601026787 ОГРНИП 319784700269691 и уполномоченные ею на управление сайтом работники, определяющие состав персональных данных пользователей сайта, цели сбора персональных данных, их обработку и хранение;</p>
+<p><strong>- пользователь сайта</strong> - физическое лицо, клиент ИП Баранова К.В., пользователь услуг сайта, субъект персональных данных, добровольно зарегистрировавшийся на сайте и предоставивший необходимые персональные данные при регистрации;</p>
+<p><strong>- оператор персональных данных (оператор)</strong> – ИП Баранова К.В., самостоятельно организующая и осуществляющая обработку персональных данных, а также определяющая цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными;</p>
+<p><strong>- персональные данные</strong> - любая информация, относящаяся к прямо или косвенно определенному или определяемому физическому лицу (субъекту персональных данных);</p>
+<p><strong>- обработка персональных данных</strong> - любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.</p>
+<p>- <strong>автоматизированная обработка персональных данных</strong> - обработка персональных данных с помощью средств вычислительной техники;</p>
+<p>- <strong>распространение персональных данных</strong> - действия, направленные на раскрытие персональных данных неопределенному кругу лиц;</p>
+<p>- <strong>предоставление персональных данных</strong> - действия, направленные на раскрытие персональных данных определенному лицу или определенному кругу лиц;</p>
+<p>- <strong>обезличивание персональных данных</strong> - действия, в результате которых становится невозможным без использования дополнительной информации определить принадлежность персональных данных конкретному субъекту персональных данных;</p>
+<p>- <strong>уничтожение персональных данных</strong> - действия, в результате которых становится невозможным восстановить содержание персональных данных в информационной системе персональных данных и (или) в результате которых уничтожаются материальные носители персональных данных;</p>
+<p>- <strong>блокирование персональных данных</strong> - временное прекращение обработки персональных данных (за исключением случаев, если обработка необходима для уточнения персональных данных).</p>
+<p>1.3. Настоящая политика конфиденциальности устанавливает порядок получения, защиты, хранения, обработки и передачи персональных данных пользователей сайта, действует в отношении всей информации, которую администрация сайта может получить о пользователях сайта.</p>
+<p>Настоящая политика конфиденциальности не распространяется на другие сайты и не применяется в отношении сайтов третьих лиц. Администрация сайта не несет ответственность за сайты третьих лиц, на которые пользователи могут перейти по ссылкам, доступным на сайте.</p>
+<p>1.4. К персональным данным пользователей сайта относятся: фамилия, имя, отчество, номер телефона, адрес электронной почты, адрес места жительства.</p>
+<p>Все персональные данные о пользователях администрация сайта может получить только от них самих. Персональные данные пользователей сайта являются конфиденциальной информацией и не могут быть использованы администрацией сайта или любым иным лицом в личных целях.</p>
+<p>1.5. Целями обработки персональных данных пользователей сайта являются заключение, исполнение и прекращение ИП Баранова К.В. гражданско-правовых договоров возмездного оказания услуг и купли-продажи.</p>
+<p>1.6. Администрация сайта обеспечивает пользователям свободный бесплатный доступ к своим персональным данным, включая право на получение копий любой записи, содержащей их персональные данные, за исключением случаев, предусмотренных законодательством.</p>
+<p>1.7. Администрация сайта разрабатывает меры защиты персональных данных пользователей сайта.</p>
+<h2>2. Обработка, хранение и передача персональных данных пользователей сайта</h2>
+<p>2.1. Обработка персональных данных пользователей сайта осуществляется исключительно в целях, указанных в п. 1.5 настоящей политики конфиденциальности.</p>
+<p>2.2. Обработка персональных данных на сайте осуществляется как с использованием средств автоматизации, так и без использования таких средств.</p>
+<p>2.3. К категории субъектов персональных данных относятся клиенты физические лица, клиенты ИП Баранова К.В., пользователи услуг сайта.</p>
+<p>В данной категории субъектов оператором обрабатываются персональные данные, полученные в целях исполнения договора, стороной которого является субъект персональных данных:</p>
+<table>
+<thead>
+<tr>
+<th>Категория персональных данных</th>
+<th>Перечень<br>персональных данных</th>
+<th>Способ<br>обработки</th>
+<th>Срок<br>обработки<br>и хранения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Только общие персональные данные</td>
+<td>- фамилия, имя, отчество;<br>- номер телефона;<br>- адрес электронной почты;<br>- адрес места жительства.</td>
+<td>С использованием средств автоматизации,<br>в том числе в сети «Интернет»</td>
+<td>Срок исполнения договора, стороной которого является субъект персональных данных</td>
+</tr>
+</tbody>
+</table>
+<p>2.4. Персональные данные пользователей сайта хранятся в электронном виде в информационной системе персональных данных сайта, а также в архивных копиях баз данных сайта.</p>
+<p>При хранении персональных данных пользователей сайта соблюдаются организационные и технические меры, обеспечивающие их сохранность и исключающие несанкционированный доступ к ним.</p>
+<p>К обработке персональных данных пользователей сайта могут иметь доступ только работники администрации сайта, допущенные к работе с персональными данными пользователей сайта и подписавшие соглашение о неразглашении персональных данных пользователей сайта.</p>
+<p>2.5. Администрация сайта может передавать персональные данные пользователей сайта третьим лицам, только если это необходимо в целях предупреждения угрозы их жизни и здоровью, а также в случаях, установленных законодательством.</p>
+<p>2.6. Администрация сайта обязана предоставлять персональные данные пользователей только уполномоченным лицам и только в той части, которая необходима им для выполнения их трудовых обязанностей, в соответствии с настоящей политикой конфиденциальности и законодательством РФ.</p>
+<p>2.7. При передаче персональных данных пользователей сайта администрация сайта предупреждает лиц, получающих данную информацию, о том, что эти данные могут быть использованы лишь в целях, для которых они сообщены.</p>
+<p>2.8. Согласие на обработку персональных данных, разрешенных пользователем сайта для распространения, оформляется отдельно от иных согласий пользователя сайта на обработку его персональных данных.</p>
+<p>Администрация сайта обеспечивает пользователю сайта возможность определить перечень персональных данных по каждой категории персональных данных, указанной в согласии на обработку персональных данных, разрешенных им для распространения.</p>
+<p>2.9. В согласии на обработку персональных данных, разрешенных пользователем сайта для распространения, он вправе установить запреты на передачу (кроме предоставления доступа) этих персональных данных администрацией сайта неограниченному кругу лиц, а также запреты на обработку или условия обработки (кроме получения доступа) этих персональных данных неограниченным кругом лиц.</p>
+<p>2.10. Передача (распространение, предоставление, доступ) персональных данных, разрешенных пользователем сайта для распространения, должна быть прекращена в любое время по его требованию. Указанные в данном требовании персональные данные могут обрабатываться только администрацией сайта.</p>
+<p>2.11. Иные права, обязанности, действия работников администрации сайта, в трудовые обязанности которых входит обработка персональных данных пользователей сайта, определяются должностными инструкциями.</p>
+<p>2.12. Все сведения о передаче персональных данных пользователей сайта учитываются для контроля правомерности использования данной информации лицами, ее получившими.</p>
+<p>2.13. В целях повышения качества сервиса и обеспечения возможности правовой защиты администрация сайта вправе хранить лог-файлы о действиях, совершенных пользователями в рамках использования сайта.</p>
+<h2>3. Требования к помещениям, в которых производится обработка персональных данных</h2>
+<p>3.1. Размещение оборудования информационных систем персональных данных и охрана помещений, в которых ведется работа с персональными данными, организация режима обеспечения безопасности в этих помещениях должны обеспечивать сохранность носителей персональных данных, а также исключать возможность неконтролируемого проникновения или пребывания в этих помещениях посторонних лиц.</p>
+<p>3.2. Помещения, в которых располагаются технические средства информационных систем персональных данных или хранятся носители персональных данных, должны соответствовать требованиям пожарной безопасности, установленным действующим законодательством РФ.</p>
+<h2>4. Права и обязанности администрации сайта</h2>
+<p>4.1. Администрация сайта вправе устанавливать требования к составу персональных данных пользователей, которые должны обязательно предоставляться для использования сайта, при этом администрация сайта руководствуется настоящей политикой конфиденциальности, Конституцией РФ, иными федеральными законами.</p>
+<p>4.2. Администрация сайта не осуществляет проверку достоверности предоставляемых пользователями сайта персональных данных, полагая, что они действуют добросовестно и поддерживают информацию о своих персональных данных в актуальном состоянии.</p>
+<p>4.3. Администрация сайта не несет ответственности за добровольную передачу пользователями сайта своих контактных данных, пароля или логина третьим лицам.</p>
+<p>4.4. Администрация сайта не вправе получать и обрабатывать персональные данные пользователей сайта об их политических, религиозных и иных убеждениях и частной жизни.</p>
+<p>4.5. Администрация сайта за свой счет обеспечивает защиту персональных данных пользователей сайта от неправомерного использования или утраты в порядке, установленном законодательством РФ.</p>
+<p>4.6. Администрация сайта принимает меры, необходимые и достаточные для обеспечения выполнения обязанностей, предусмотренных Законом о персональных данных и принятыми в соответствии с ним нормативными правовыми актами.</p>
+<p>Администрация сайта самостоятельно определяет состав и перечень мер, необходимых и достаточных для обеспечения выполнения обязанностей, предусмотренных Законом о персональных данных и принятыми в соответствии с ним нормативными правовыми актами. К таким мерам, в частности, относятся:</p>
+<p>- назначение ответственного за организацию обработки персональных данных;</p>
+<p>- издание документов, определяющих политику сайта в отношении обработки персональных данных, локальных актов по вопросам обработки персональных данных, определяющих для каждой цели обработки персональных данных категории и перечень обрабатываемых персональных данных, категории субъектов, персональные данные которых обрабатываются, способы, сроки их обработки и хранения, порядок уничтожения персональных данных при достижении целей их обработки или при наступлении иных законных оснований. Такие документы не могут содержать положения, ограничивающие права пользователей сайта, а также возлагающие на администрацию сайта не предусмотренные законодательством РФ полномочия и обязанности;</p>
+<p>- применение правовых, организационных и технических мер по обеспечению безопасности персональных данных;</p>
+<p>- осуществление внутреннего контроля и (или) аудита соответствия обработки персональных данных Закону о персональных данных и принятым в соответствии с ним нормативным правовым актам, требованиям к защите персональных данных, политике сайта в отношении обработки персональных данных, локальным актам сайта;</p>
+<p>- оценка вреда, который может быть причинен пользователям сайта в случае нарушения Закона о персональных данных, соотношение указанного вреда и принимаемых администрацией сайта мер, направленных на обеспечение выполнения обязанностей, предусмотренных Законом о персональных данных;</p>
+<p>- ознакомление работников сайта, непосредственно осуществляющих обработку персональных данных, с положениями законодательства РФ о персональных данных, в том числе требованиями к защите персональных данных, документами, определяющими политику сайта в отношении обработки персональных данных, локальными актами по вопросам обработки персональных данных, и (или) обучение указанных работников.</p>
+<h2>5. Права пользователей сайта на защиту своих персональных данных</h2>
+<p>5.1. Пользователи сайта в целях обеспечения защиты своих персональных данных, хранящихся на сайте, имеют право:</p>
+<p>- получать полную информацию о своих персональных данных, их обработке, хранении и передаче;</p>
+<p>- определять своих представителей для защиты своих персональных данных;</p>
+<p>- требовать исключения или исправления неверных или неполных персональных данных, а также данных, обработанных с нарушениями настоящей политики конфиденциальности и законодательства РФ;</p>
+<p>- требовать от администрации сайта извещения всех лиц, которым ранее были сообщены неверные или неполные персональные данные пользователей сайта, обо всех произведенных в них исключениях, исправлениях или дополнениях.</p>
+<p>При отказе администрации сайта исключить или исправить персональные данные пользователей сайта пользователи вправе заявить администрации сайта в письменном виде о своем несогласии с соответствующим обоснованием.</p>
+<p>5.2. Пользователи сайта вправе самостоятельно ограничить сбор информации третьими лицами, используя стандартные настройки конфиденциальности применяемого ими для работы с сайтом интернет-браузера, а также в любое время изменить, удалить или дополнить представленные ими персональные данные.</p>
+<p>5.3. Если пользователи сайта считают, что обработка их персональных данных осуществляется с нарушением требований Закона о персональных данных или иным образом нарушает их права и свободы, они вправе обжаловать действия или бездействие администрации сайта в орган Федеральной службы по надзору в сфере связи, информационных технологий и массовых коммуникаций (далее - Роскомнадзор) или в судебном порядке.</p>
+<p>5.4. Пользователи сайта вправе в любой момент самостоятельно отредактировать в своем личном кабинете предоставленные ими при регистрации или авторизации персональные данные.</p>
+<p>5.5. Пользователи сайта не должны отказываться от своих прав на сохранение и защиту тайны.</p>
+<h2>6. Обезличивание персональных данных при получении требования о предоставлении персональных данных, полученных в результате обезличивания персональных данных</h2>
+<p>6.1. При получении требования о предоставлении персональных данных, полученных в результате обезличивания персональных данных, администрация сайта обезличивает обрабатываемые ею персональные данные в соответствии с требованиями к обезличиванию персональных данных, методами обезличивания персональных данных и порядком обезличивания персональных данных, утвержденными постановлением Правительства РФ от 01.08.2025 № 1154.</p>
+<p>6.2. При обезличивании персональных данных администрация сайта обеспечивает:</p>
+<p>- соблюдение Правил обезличивания персональных данных и методов обезличивания персональных данных, утвержденных постановлением Правительства РФ от 01.08.2025 № 1154;</p>
+<p>- раздельное хранение персональных данных и обезличенных данных;</p>
+<p>- принятие мер по обеспечению безопасности обезличенных данных в соответствии с Законом о персональных данных;</p>
+<p>- исключение из обезличенных данных информации, доступ к которой ограничен федеральными законами;</p>
+<p>- использование алгоритмов и программы для электронных вычислительных машин для обезличивания персональных данных, обеспечивающих возможность предоставления обезличенных данных из информационной системы администрации сайта в государственную информационную систему Министерства цифрового развития, связи и массовых коммуникаций РФ, указанную в статье 131 Закона о персональных данных, без потери таких данных и (или) их изменения;</p>
+<p>- возможность внесения изменений и дополнений в обезличенные данные, поддержку актуальности обезличенных данных и возможность повторного применения методов обезличивания персональных данных, утвержденных постановлением Правительства РФ от 01.08.2025 № 1154, без возможности преобразования обезличенных данных к исходному виду, позволяющему определить их принадлежность конкретному пользователю сайта, а также целостность массива обезличенных данных и их соответствие требованию о предоставлении обезличенных данных.</p>
+<p>6.3. Выполнение администрацией сайта требований к обезличиванию должно исключить наличие в персональных данных, полученных в результате обезличивания, информации, доступ к которой ограничен федеральными законами.</p>
+<p>6.4. Администрация сайта в соответствии с требованием о предоставлении персональных данных, полученных в результате обезличивания персональных данных, предоставляет персональные данные, полученные в результате обезличивания персональных данных, в государственную информационную систему уполномоченного органа в сфере регулирования информационных технологий в порядке, установленном Правительством РФ.</p>
+<h2>7. Порядок уничтожения, блокирования персональных данных</h2>
+<p>7.1. В случае выявления неправомерной обработки персональных данных при обращении пользователя сайта администрация сайта осуществляет блокирование неправомерно обрабатываемых персональных данных, относящихся к этому пользователю, с момента такого обращения на период проверки.</p>
+<p>7.2. В случае выявления неточных персональных данных при обращении пользователя сайта администрация сайта осуществляет блокирование персональных данных, относящихся к этому пользователю, с момента такого обращения на период проверки, если блокирование персональных данных не нарушает права и законные интересы пользователя сайта или третьих лиц.</p>
+<p>7.3. В случае подтверждения факта неточности персональных данных администрация сайта на основании сведений, представленных пользователем сайта, или иных необходимых документов уточняет персональные данные в течение 7 (семи) рабочих дней со дня представления таких сведений и снимает блокирование персональных данных.</p>
+<p>7.4. В случае выявления неправомерной обработки персональных данных, осуществляемой администрацией сайта, администрация сайта в срок, не превышающий 3 (трех) рабочих дней с даты этого выявления, прекращает неправомерную обработку персональных данных.</p>
+<p>7.5. В случае если обеспечить правомерность обработки персональных данных невозможно, администрация сайта в срок, не превышающий 10 (десяти) рабочих дней с даты выявления неправомерной обработки персональных данных, уничтожает такие персональные данные.</p>
+<p>7.6. Об устранении допущенных нарушений или об уничтожении персональных данных администрация сайта уведомляет пользователя сайта.</p>
+<p>7.7. В случае установления факта неправомерной или случайной передачи (предоставления, распространения, доступа) персональных данных, повлекшей нарушение прав пользователя сайта, администрация сайта с момента выявления такого инцидента администрацией сайта, Роскомнадзором или иным заинтересованным лицом уведомляет Роскомнадзор:</p>
+<p>- в течение 24 (двадцати четырех) часов о произошедшем инциденте, о предполагаемых причинах, повлекших нарушение прав пользователя сайта, и предполагаемом вреде, нанесенном правам пользователя сайта, о принятых мерах по устранению последствий соответствующего инцидента, а также предоставляет сведения о лице, уполномоченном администрацией сайта на взаимодействие с Роскомнадзором, по вопросам, связанным с выявленным инцидентом;</p>
+<p>- в течение 72 (семидесяти двух) часов о результатах внутреннего расследования выявленного инцидента, а также предоставляет сведения о лицах, действия которых стали причиной выявленного инцидента (при наличии).</p>
+<p>7.8. В случае достижения цели обработки персональных данных администрация сайта прекращает обработку персональных данных и уничтожает персональные данные в срок, не превышающий 30 (тридцати) дней с даты достижения цели обработки персональных данных.</p>
+<p>7.9. В случае отзыва пользователем сайта согласия на обработку его персональных данных администрация сайта прекращает их обработку и в случае, если сохранение персональных данных более не требуется для целей обработки персональных данных, уничтожает персональные данные в срок, не превышающий 30 (тридцати) дней с даты поступления указанного отзыва.</p>
+<p>7.10. В случае обращения пользователя сайта к администрации сайта с требованием о прекращении обработки персональных данных администрация сайта в срок, не превышающий 10 (десяти) рабочих дней с даты получения ей соответствующего требования, прекращает их обработку, за исключением случаев, предусмотренных Законом о персональных данных. Указанный срок может быть продлен, но не более чем на 5 (пять) рабочих дней в случае направления администрацией сайта в адрес пользователя сайта мотивированного уведомления с указанием причин продления срока предоставления запрашиваемой информации.</p>
+<p>7.11. В случае отсутствия возможности уничтожения персональных данных в течение срока, указанного в пунктах 7.4-7.10 настоящей политики конфиденциальности, администрация сайта осуществляет блокирование таких персональных данных и обеспечивает уничтожение персональных данных в срок не более чем 6 (шесть) месяцев, если иной срок не установлен федеральными законами.</p>
+<p>7.12. После истечения срока нормативного хранения документов, содержащих персональные данные пользователя сайта, или при наступлении иных законных оснований документы подлежат уничтожению.</p>
+<p>7.13. Администрация сайта для этих целей создает экспертную комиссию и проводит экспертизу ценности документов.</p>
+<p>7.14. По результатам экспертизы документы, содержащие персональные данные пользователей сайта и подлежащие уничтожению:</p>
+<p>- на бумажном носителе - уничтожаются путем измельчения в шредере;</p>
+<p>- в электронном виде - стираются с информационных носителей либо физически уничтожаются сами носители, на которых хранится информация.</p>
+<p>7.15. В случае если обработка персональных данных осуществлялась администрацией сайта без использования средств автоматизации, документом, подтверждающим уничтожение персональных данных пользователей сайта, является акт об уничтожении персональных данных.</p>
+<p>7.16. В случае если обработка персональных данных осуществлялась администрацией сайта с использованием средств автоматизации, документами, подтверждающими уничтожение персональных данных пользователей сайта, являются акт об уничтожении персональных данных и выгрузка из журнала регистрации событий в информационной системе персональных данных.</p>
+<h2>8. Ответственность за нарушение норм, регулирующих обработку и защиту персональных данных пользователей сайта</h2>
+<p>8.1. Лица, виновные в нарушении норм, регулирующих получение, обработку и защиту персональных данных пользователей сайта, привлекаются к гражданско-правовой, административной и уголовной ответственности в порядке, установленном действующим законодательством РФ.</p>
+<p>8.2. Моральный вред, причиненный пользователю сайта вследствие нарушения его прав, нарушения правил обработки персональных данных, установленных Законом о персональных данных, а также требований к защите персональных данных, установленных в соответствии с названным Федеральным законом, подлежит возмещению в соответствии с законодательством РФ.</p>
+<p>Возмещение морального вреда осуществляется независимо от возмещения имущественного вреда и понесенных пользователем сайта убытков.</p>
+<h2>9. Изменение политики конфиденциальности</h2>
+<p>9.1. Настоящая политика конфиденциальности может быть изменена или прекращена администрацией сайта в одностороннем порядке без предварительного уведомления пользователя сайта.</p>
+<p>Новая редакция политики конфиденциальности вступает в силу с момента ее размещения на сайте, если иное не предусмотрено новой редакцией политики конфиденциальности.</p>
+<p>9.2. Действующая редакция политики конфиденциальности находится на сайте в информационно-телекоммуникационной сети «Интернет» по адресу: https://smartzagar.com</p>`},
+ consent:{t:"Согласие на обработку персональных данных",sub:"пользователя сайта smartzagar.com",h:`<p>Я, субъект персональных данных, действуя свободно, своей волей и в своём интересе, в соответствии со статьёй 9 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» даю согласие индивидуальному предпринимателю Барановой Ксении Владиславовне (ИНН 410601026787, ОГРНИП 319784700269691, адрес для корреспонденции: 197350, Россия, г. Санкт-Петербург, пр-кт Шуваловский, д. 37, корп. 1, кв. 1069, e-mail: smartzagar@gmail.com) (далее — Оператор) на обработку моих персональных данных на следующих условиях.</p>
+<h2>1. Перечень персональных данных</h2>
+<p>Фамилия, имя, отчество; номер телефона; адрес электронной почты; адрес места жительства (адрес доставки или выезда мастера).</p>
+<h2>2. Цели обработки</h2>
+<ul><li>регистрация на сайте smartzagar.com;</li><li>заключение, исполнение и прекращение договоров возмездного оказания услуг и купли-продажи товаров на условиях публичной оферты, в том числе запись на услуги, оформление, оплата и доставка заказов, направление подтверждений и уведомлений о заказах;</li><li>рассмотрение заявок и обращений, направленных через формы сайта, и ответ на них.</li></ul>
+<h2>3. Действия с персональными данными</h2>
+<p>Сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передача (предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных — с использованием средств автоматизации, в том числе в сети «Интернет», и без использования таких средств.</p>
+<h2>4. Передача третьим лицам</h2>
+<p>Оператор вправе предоставлять персональные данные в объёме, необходимом для исполнения договора, следующим лицам: операторам платёжных сервисов «Продамус» и ЮKassa — для приёма оплаты и направления кассового чека; службе доставки Яндекс Доставка — для доставки заказанного товара (имя, номер телефона, адрес доставки). Иным лицам персональные данные передаются только в случаях, установленных законодательством Российской Федерации.</p>
+<h2>5. Срок действия и отзыв согласия</h2>
+<p>Согласие действует с момента его предоставления до достижения целей обработки персональных данных либо до его отзыва. Согласие может быть отозвано путём направления Оператору заявления на адрес электронной почты smartzagar@gmail.com или почтой по адресу, указанному выше. В случае отзыва согласия Оператор прекращает обработку персональных данных и уничтожает их в сроки, установленные Федеральным законом «О персональных данных», за исключением случаев, когда обработка может быть продолжена в соответствии с законодательством Российской Федерации.</p>
+<h2>6. Подтверждение</h2>
+<p>Я подтверждаю, что ознакомлен(а) с Политикой конфиденциальности персональных данных ИП Баранова К.В., размещённой на сайте smartzagar.com, и что предоставленные мной персональные данные являются достоверными. Согласие предоставляется путём проставления отметки в соответствующем поле на сайте и считается подписанным простой электронной подписью.</p>`}};
+const LEGAL_URL={oferta:"#/oferta",privacy:"#/privacy",consent:"#/consent"};
+function legalPage(k){const d=LEGAL[k];let n=0;const body=d.h.replace(/<h2>/g,()=>`<h2 id="lg-${++n}" tabindex="-1">`);
+ const toc=[...d.h.matchAll(/<h2>(.*?)<\/h2>/g)].map((m,i)=>`<li><button type="button" data-lgj="${i+1}">${m[1]}</button></li>`).join("");
+ const other=Object.keys(LEGAL).filter(x=>x!==k).map(x=>`<a href="${LEGAL_URL[x]}">${LEGAL[x].t} →</a>`).join("");
+ return `<section class="wrap pt-page lg-page">${CR([["Документы"],[d.t]])}<p class="eyebrow mt3">Правовая информация</p><h1 class="h1 lg-h">${d.t}</h1><p class="lead lg-sub">${d.sub}</p>
+ <div class="lg-meta"><span>${SITE.legalName} · ИНН 410601026787 · ОГРНИП 319784700269691</span><button type="button" class="btn btn-o ac-sm" data-lgprint>Распечатать</button></div>
+ <div class="lg-grid"><aside class="lg-toc" aria-label="Содержание"><p class="eyebrow">Содержание</p><ol>${toc}</ol><nav class="lg-other">${other}</nav></aside><article class="lg-doc">${body}</article></div></section>`;}
+P["/oferta"]=()=>legalPage("oferta");P["/privacy"]=()=>legalPage("privacy");P["/consent"]=()=>legalPage("consent");
+document.addEventListener("click",e=>{const j=e.target.closest("[data-lgj]");if(j){const h=document.getElementById("lg-"+j.dataset.lgj);if(h){h.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"});h.focus({preventScroll:true});}return;}if(e.target.closest("[data-lgprint]"))window.print();});
+/* текст согласия: отдельная галочка, не отмечена заранее; ссылки открывают документы */
+const CONSENT_LABEL=`Даю <a href="#/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="#/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>`;
+const OFFER_LABEL=`Ознакомлен(а) с <a href="#/oferta" target="_blank" rel="noopener">публичной офертой</a> и принимаю её условия. Договор заключается в момент полной оплаты`;
+
 /* ---------- Подвал ---------- */
 $("#footer").innerHTML=`<div class="wrap foot"><div class="split-l cols-13-2" style="align-items:start"><div><a href="#/" class="logo foot-logo"><svg class="emblem" viewBox="0 0 1000 964" aria-hidden="true" focusable="false"><use href="#sz-emblem"/></svg><span>Smart <em>Zagar</em></span></a><p class="serif foot-claim">Моментальный загар, солярий и уход для кожи — на Гатчинской, 28.</p><div class="mt2">${BTN("#/booking","Записаться онлайн","btn-o")}</div></div>
-<div class="grid g3 keep fcols">${[["Услуги",[["#/services/instant-tan","Моментальный загар"],["#/services/collagenarium","Коллагеновый солярий"],["#/services/children","Детский загар"],["#/services","Цены и выезд"]]],["Студия",[["#/about","О студии"],["#/results","Работы"],["#/gallery","Галерея"],["#/training","Обучение мастеров"],["#/journal","Журнал"]]],["Клиентам",[["#/booking","Онлайн-запись"],["#/shop","Магазин"],["#/account","Личный кабинет"],["#/contacts","Контакты"]]]].map(c=>`<nav aria-label="${c[0]}"><p class="eyebrow">${c[0]}</p><ul class="foot-list sm">${c[1].map(l=>`<li><a href="${l[0]}">${l[1]}</a></li>`).join("")}</ul></nav>`).join("")}</div></div>
+<div class="grid g3 keep fcols">${[["Услуги",[["#/services/instant-tan","Моментальный загар"],["#/services/collagenarium","Коллагеновый солярий"],["#/services/children","Детский загар"],["#/services","Цены и выезд"]]],["Студия",[["#/about","О студии"],["#/results","Работы"],["#/gallery","Галерея"],["#/training","Стать мастером"],["#/journal","Журнал"]]],["Клиентам",[["#/booking","Онлайн-запись"],["#/shop","Магазин"],["#/account","Личный кабинет"],["#/contacts","Контакты"]]]].map(c=>`<nav aria-label="${c[0]}"><p class="eyebrow">${c[0]}</p><ul class="foot-list sm">${c[1].map(l=>`<li><a href="${l[0]}">${l[1]}</a></li>`).join("")}</ul></nav>`).join("")}</div></div>
 <div class="grid g3 hair sm foot-info"><address>Санкт-Петербург, ${SITE.street}<br>${SITE.detail}</address><div><a href="${SITE.tel}">${SITE.phone}</a><br>${SITE.hours}</div><div class="row foot-soc"><a href="${SITE.dikidi}" target="_blank" rel="noopener">DIKIDI</a><a href="${SITE.vk}" target="_blank" rel="noopener">ВКонтакте</a><a href="mailto:${SITE.email}">Email</a></div></div>
-<p class="xs foot-legal">${SITE.legal}</p></div><p class="big" aria-hidden="true">Smart Zagar</p>`;
+<div class="foot-docs xs"><nav class="row" aria-label="Документы"><a href="#/oferta">Публичная оферта</a><a href="#/privacy">Политика конфиденциальности</a><a href="#/consent">Согласие на обработку персональных данных</a></nav>
+<p class="foot-legal">${SITE.legalName} · ИНН 410601026787 · ОГРНИП 319784700269691 · <a href="mailto:${SITE.email}">${SITE.email}</a><br>Адрес для претензий: ${SITE.postal}</p>
+<p class="foot-copy">© ${new Date().getFullYear()} Smart Zagar. Фото и видео на сайте — объекты авторского права ИП Баранова К.В. Использование без письменного разрешения запрещено (ст. 1252, 1301 ГК РФ).</p></div></div><p class="big" aria-hidden="true">Smart Zagar</p>`;
 if(!$("#readbar"))document.body.insertAdjacentHTML("afterbegin",'<div id="readbar" aria-hidden="true"></div>');
 fixLinks(document);typo($("#footer"));typo($("#mob"));magnets(document);
 navigate();badge();updateMbar();refreshSite();
 
 </script>
-<div class="demo-rib"><i></i>Демо личного кабинета · данные вымышленные</div>
+<div class="demo-rib"><i></i>Демо: аккаунт хранится только в этом браузере</div>
 </body>
 </html>
